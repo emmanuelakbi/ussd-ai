@@ -28,3 +28,6 @@ addopts = "-q --no-header -p no:cacheprovider"
 
 [tool.uv]
 package = false
+
+[tool.vercel]
+entrypoint = "app.main:app"

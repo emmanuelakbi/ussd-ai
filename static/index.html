@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USSD-AI · AI on any phone. Just dial *384*55#</title>
+<meta name="description" content="Ask AI on any button phone over USSD and SMS. No data, no app, no smartphone. English, Pidgin, Yoruba, Hausa and Igbo. Kiroween 2026, Resurrection category.">
+<meta property="og:title" content="USSD-AI · AI on any phone">
+<meta property="og:description" content="Dial *384*55#, ask a question, get the answer on screen and by SMS. No data needed.">
+<meta property="og:image" content="/static/media/farmer-tomatoes.webp">
+<meta name="theme-color" content="#0fb36b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23121a36'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffc93c' font-family='monospace'>*%23</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/phone.css">
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the phone</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="USSD-AI home"><i>*#</i>USSD-AI</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#who">Who it helps</a>
+      <a href="#inside">Behind the screen</a>
+      <a href="#kiro">Built with Kiro</a>
+    </nav>
+    <a class="btn primary small" href="#try">Try the phone</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap" id="try">
+    <div class="hero-copy reveal">
+      <span class="chip">&#9790; Kiroween 2026 &middot; Resurrecting 2G</span>
+      <h1>AI for <span class="hl">every</span> phone. Just dial <span class="code">*384*55#</span></h1>
+      <p class="lead">Ask a question on any button phone and get the answer on screen in seconds, with the full answer by SMS. No data, no app, no smartphone.</p>
+      <div class="ctas">
+        <button class="btn primary" id="play-demo" type="button">&#9654; Play a demo</button>
+        <button class="btn ghost" id="dial-now" type="button">Dial it yourself</button>
+      </div>
+      <div class="langs" aria-label="Languages">
+        <span>English</span><span>Pidgin</span><span>Yoruba</span><span>Hausa</span><span>Igbo</span>
+      </div>
+      <dl class="stats">
+        <div><dt>0 MB</dt><dd>data needed</dd></div>
+        <div><dt>182</dt><dd>characters a screen</dd></div>
+        <div><dt>&lt;10 s</dt><dd>per answer</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage reveal">
+      <figure class="video-card">
+        <video id="hero-video" src="/static/media/lagos-market.mp4" autoplay muted loop playsinline preload="metadata" poster="/static/media/market-okra.webp" aria-hidden="true"></video>
+        <figcaption>Lagos market, where a button phone is still the everyday phone</figcaption>
+      </figure>
+      <div class="phone-col">
+        <div id="phone" aria-label="Virtual feature phone. Click the keys or type on your keyboard."></div>
+        <form class="typebar" id="typebar" autocomplete="off">
+          <label class="sr" for="typebar-input">Type on the phone</label>
+          <input id="typebar-input" placeholder="Dial *384*55# first" maxlength="160" disabled>
+          <button class="btn primary small" type="submit" id="typebar-send">Send</button>
+        </form>
+        <div class="suggest" id="suggest" hidden></div>
+      </div>
+      <div class="toast t1" id="sms-toast" role="status" aria-live="polite">
+        <i aria-hidden="true">&#9993;</i>
+        <div><b>SMS from USSD-AI</b><br><span id="sms-toast-text">Full answers arrive by SMS</span></div>
+      </div>
+      <div class="toast t2" aria-hidden="true"><i>&#9742;</i><span id="last-reply">CON 1. Full answer by SMS</span></div>
+    </div>
+  </section>
+
+  <section class="journeys wrap reveal" aria-label="Try a journey">
+    <span>Try a journey:</span>
+    <button type="button" data-journey="study">&#128218; Study &middot; English</button>
+    <button type="button" data-journey="farm">&#127793; Farming &middot; Pidgin</button>
+    <button type="button" data-journey="health">&#129658; Health &middot; Yoruba</button>
+    <button type="button" data-journey="money">&#128176; Money &middot; Hausa</button>
+    <button type="button" data-journey="sos">&#128680; Emergency</button>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how wrap" id="how">
+    <h2 class="reveal">How it works</h2>
+    <p class="sub reveal">USSD is the 1990s GSM technology behind airtime balance codes. It works on every phone, on 2G, with no data bundle. We wired it to AI.</p>
+    <ol class="steps">
+      <li class="reveal"><span class="n" style="--c:#3d7bff">1</span><h3>Dial</h3><p>Dial <code>*384*55#</code> on any phone. A menu pops up.</p></li>
+      <li class="reveal"><span class="n" style="--c:#0fb36b">2</span><h3>Pick</h3><p>Press 1 to 4 for a topic, or 5 to change language.</p></li>
+      <li class="reveal"><span class="n" style="--c:#ffb000">3</span><h3>Ask</h3><p>Type your question with the keypad and press Send.</p></li>
+      <li class="reveal"><span class="n" style="--c:#ff6b57">4</span><h3>Answer</h3><p>A short answer shows on screen. Press 1 to get the full answer by SMS.</p></li>
+    </ol>
+    <div class="flow reveal" aria-label="What happens behind the scenes">
+      <div><b>&#128241; Button phone</b><span>USSD or SMS over 2G</span></div>
+      <i aria-hidden="true">&rarr;</i>
+      <div><b>&#128225; Mobile network</b><span>MTN, Airtel, Glo and others</span></div>
+      <i aria-hidden="true">&rarr;</i>
+      <div><b>&#128279; Africa's Talking</b><span>sends the session to our server</span></div>
+      <i aria-hidden="true">&rarr;</i>
+      <div class="us"><b>*# USSD-AI</b><span>menus, safety, GSM-7 fitting</span></div>
+      <i aria-hidden="true">&rarr;</i>
+      <div><b>&#10024; Gemini</b><span>answers in your language</span></div>
+    </div>
+  </section>
+
+  <!-- PHOTO BAND -->
+  <section class="band" aria-label="Farmers in Kaduna">
+    <img src="/static/media/farmer-rice-kaduna.webp" alt="A farmer packing sacks of rice in a field in Kaduna, Nigeria" loading="lazy">
+    <div class="band-in wrap">
+      <p class="reveal">No data bundle, no smartphone, no problem. <b>If the phone can check airtime, it can ask USSD-AI.</b></p>
+    </div>
+  </section>
+
+  <!-- WHO IT HELPS -->
+  <section class="who wrap" id="who">
+    <h2 class="reveal">Who it helps</h2>
+    <p class="sub reveal">Four topics on the main menu. Each has its own AI tutor, adviser or health educator, with rules written for Nigeria.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="/static/media/student-hijab.webp" alt="A graduate in a hijab holding a book and a phone" loading="lazy">
+        <div><span class="tag" style="--bg:#e6f0ff;--fg:#2f63e0">1 &middot; Study help</span><p>"What is osmosis?"</p><small>Explains WAEC, NECO and JAMB topics simply, with a tiny example.</small></div>
+      </article>
+      <article class="card reveal">
+        <img src="/static/media/farmer-tomatoes.webp" alt="A farmer in Kaduna holding freshly harvested tomatoes" loading="lazy">
+        <div><span class="tag" style="--bg:#e2f8ee;--fg:#0b8a52">2 &middot; Farming</span><p>"Why are my cassava leaves yellow?"</p><small>Practical advice using inputs you can buy in a local market.</small></div>
+      </article>
+      <article class="card reveal">
+        <img src="/static/media/woman-call.webp" alt="A young woman talking on a mobile phone" loading="lazy">
+        <div><span class="tag" style="--bg:#ffe5e1;--fg:#d2412d">3 &middot; Health</span><p>"My child has fever. What do I do?"</p><small>General information only, always points to a clinic. Emergencies get 112.</small></div>
+      </article>
+      <article class="card reveal">
+        <img src="/static/media/trader-phone.webp" alt="A trader in traditional dress checking his phone among his goods" loading="lazy">
+        <div><span class="tag" style="--bg:#fff1d1;--fg:#a26f00">4 &middot; Business &amp; money</span><p>"How do I keep sales records?"</p><small>Simple record keeping, pricing and saving tips, in naira.</small></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BEHIND THE SCREEN -->
+  <section class="inside wrap" id="inside">
+    <h2 class="reveal">Behind the screen</h2>
+    <p class="sub reveal">Every key you press on the phone above sends the same request Africa's Talking sends from a real network. This is the live exchange.</p>
+    <div class="inspector reveal">
+      <div class="panel">
+        <h3>Request from the network</h3>
+        <pre id="req">Dial *384*55# on the phone above to start a session.</pre>
+      </div>
+      <div class="panel">
+        <h3>Our reply</h3>
+        <pre id="res">&mdash;</pre>
+        <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+        <p class="meta" id="meta">Each screen must fit 182 characters and reach the phone within 10 seconds.</p>
+      </div>
+      <div class="panel sms-panel">
+        <h3>SMS sent to the phone</h3>
+        <div id="sms-parts"><p class="empty">On an answer screen, press 1 to get the full answer by SMS. It arrives here, split into SMS parts the way the network does it.</p></div>
+      </div>
+    </div>
+    <ul class="rules reveal">
+      <li><b>GSM-7 only.</b> Yoruba, Hausa and Igbo are written without tone marks, so every phone shows them and an SMS keeps its 160 characters.</li>
+      <li><b>No Markdown, ever.</b> AI formatting is stripped before it reaches a screen.</li>
+      <li><b>Never a dead session.</b> If the AI is slow we reply in time with "Try again".</li>
+      <li><b>Emergencies skip the AI.</b> Words like "not breathing" or "snake bite" in any of the five languages show 112 straight away.</li>
+    </ul>
+  </section>
+
+  <!-- BUILT WITH KIRO -->
+  <section class="kiro" id="kiro">
+    <video src="/static/media/lagos-market.mp4" autoplay muted loop playsinline preload="none" poster="/static/media/market-okra.webp" aria-hidden="true"></video>
+    <div class="wrap kiro-in">
+      <h2 class="reveal">Built with Kiro</h2>
+      <p class="sub reveal">For judges: the whole build was spec-driven in Kiro. Everything below is in the public repo's <code>.kiro/</code> folder.</p>
+      <div class="kcards">
+        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/steering" target="_blank" rel="noopener"><b>Steering</b><span>Product, tech, structure and hard feature-phone limits that Kiro reads on every prompt.</span><em>4 docs</em></a>
+        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/specs/ussd-ai-core" target="_blank" rel="noopener"><b>Spec</b><span>Requirements in EARS form, a design with the USSD state machine, and a ticked task list.</span><em>8 requirements</em></a>
+        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/hooks" target="_blank" rel="noopener"><b>Hooks</b><span>Tests on every save, a screen audit when menus change, and a guard that keeps five languages in step.</span><em>3 hooks</em></a>
+        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/blob/main/mcp/ussd_sim_server.py" target="_blank" rel="noopener"><b>Our own MCP server</b><span>Lets Kiro dial the app like a button phone and audit every journey in every language.</span><em>4 tools</em></a>
+        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/tree/main/tests" target="_blank" rel="noopener"><b>Property-based tests</b><span>Hypothesis throws hundreds of random sessions and messy AI replies at the menus on every run. It caught two real bugs on day one.</span><em>59 tests</em></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="logo"><i>*#</i>USSD-AI</div>
+    <p>Kiroween 2026 &middot; Resurrection category &middot; MIT licence &middot; <a href="https://github.com/emmanuelakbi/ussd-ai" target="_blank" rel="noopener">GitHub</a> &middot; <a href="/api/docs">API</a></p>
+    <p class="small">Answers are AI-generated general information, not medical, legal or financial advice. In an emergency call 112. Photos and video: Pexels (people shown are not USSD-AI users). The browser phone uses test numbers and never sends real SMS.</p>
+  </div>
+</footer>
+
+<script src="/static/phone.js"></script>
+<script src="/static/site.js"></script>
+</body>
+</html>

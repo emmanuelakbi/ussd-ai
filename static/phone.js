@@ -131,6 +131,7 @@
       screen.innerHTML = html;
       screen.scrollTop = state.mode === "inbox" ? 0 : screen.scrollHeight;
       root.dataset.mode = state.mode;
+      if (opts.onState) opts.onState({ mode: state.mode, kind: state.kind, screen: state.screen, input: state.input, unread: state.unread });
     }
 
     async function exchange(text) {
@@ -224,9 +225,19 @@
     }
 
     function typeText(text) {
+      if (state.mode === "idle") { state.input = text; return draw(); }
       if (state.mode !== "session" || state.kind !== "CON") return;
       state.input = text;
       draw();
+    }
+
+    // Dial the code straight away (used by "Try it" buttons).
+    async function dial() {
+      if (state.busy) return;
+      endSession();
+      state.input = CODE;
+      draw();
+      return send();
     }
 
     pad.addEventListener("click", (e) => {
@@ -261,18 +272,22 @@
     };
 
     // Plays a full journey with visible key presses: steps like ["1", "What is osmosis?", "1"].
+    let demoRun = 0;
     async function demo(steps) {
+      const run = ++demoRun;
+      const live = () => run === demoRun;
       endSession();
-      for (const k of CODE) { flash(k); press(k); await sleep(140); }
+      for (const k of CODE) { if (!live()) return; flash(k); press(k); await sleep(140); }
       flash("send"); await send(); await sleep(900);
       for (const step of steps) {
+        if (!live() || state.mode !== "session" || state.kind !== "CON") return;
         if (/^[0-9]{1,2}$/.test(step)) { for (const k of step) { flash(k); press(k); await sleep(250); } }
-        else { for (let i = 1; i <= step.length; i++) { typeText(step.slice(0, i)); await sleep(45); } }
-        await sleep(350); flash("send"); await send(); await sleep(1600);
+        else { for (let i = 1; i <= step.length; i++) { if (!live()) return; typeText(step.slice(0, i)); await sleep(45); } }
+        await sleep(350); if (!live()) return; flash("send"); await send(); await sleep(1800);
       }
     }
 
-    return { send, press, typeText, endSession, openInbox, demo, state, cannedQuestion: (t) => CANNED.questions[t] };
+    return { send, press, typeText, dial, endSession, openInbox, demo, state, cannedQuestion: (t) => CANNED.questions[t] };
   }
 
   window.mountPhone = mountPhone;

@@ -35,10 +35,10 @@
   - [x] 9.2 Hooks: tests on save, screen audit on save of menu files
   - [x] 9.3 MCP server `mcp/ussd_sim_server.py` with `dial` and `audit` tools
   - _Requirements: 8_
-- [ ] 10. Web demo (`static/`)
+- [x] 10. Web demo (`static/`)
   - [x] 10.1 Design samples for the owner to pick from
-  - [ ] 10.2 Landing page and virtual feature phone in the chosen design
-  - [ ] 10.3 Request/reply inspector and SMS inbox
+  - [x] 10.2 Landing page and virtual feature phone in the chosen design
+  - [x] 10.3 Request/reply inspector and SMS inbox
   - _Requirements: 7_
 - [ ] 11. Deploy and submit
   - [ ] 11.1 Vercel deploy with `GEMINI_API_KEY`, check the live URL

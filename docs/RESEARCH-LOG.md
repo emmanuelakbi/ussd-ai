@@ -65,6 +65,20 @@ Source: https://developers.africastalking.com/docs/sms/sending/bulk and /docs/sm
 - Port 8000 on this Mac is taken by Docker, so the local server runs on **8055**.
 - The `mcp` Python package is now version 2.x. `FastMCP` was renamed to `MCPServer` (`from mcp.server.mcpserver import MCPServer`).
 
+## R9. Vercel and FastAPI (checked 2026-12-01)
+
+Source: https://vercel.com/docs/frameworks/backend/fastapi
+
+- Vercel finds a FastAPI instance named `app` in `app.py`, `index.py`, `server.py`, `main.py`, `wsgi.py` or `asgi.py`, at the root or inside `src/` or `app/`. Our `app/main.py` qualifies. We also set `[tool.vercel] entrypoint = "app.main:app"` in `pyproject.toml` to be explicit.
+- Dependencies can come from `pyproject.toml` or `requirements.txt`. `app.mount()` static files are supported.
+
+## R10. Website checks (checked 2026-12-01)
+
+- Design A "Market Day" chosen by the owner on 2026-12-01.
+- No sideways scrolling at 280, 320, 360, 390, 430, 768, 1024, 1280 and 1920 px wide. The phone is upright (not tilted) below 640 px so it fits a 280 px folded-phone screen.
+- Chrome delays lazy-loaded images in background tabs. Screenshots taken that way show blank photo cards, but the images load normally in a visible tab.
+- Photos converted to WebP: 2.7 MB of JPEG became about 1.1 MB.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/
