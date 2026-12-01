@@ -51,8 +51,9 @@ COMMON_RULES = (
 def language_rule(lang: str, chosen: bool) -> str:
     if not chosen:
         return (
-            "Reply in the same language as the question: English, Nigerian Pidgin, Yoruba, Hausa or Igbo. "
-            "Write Yoruba, Hausa and Igbo without tone marks or special letters."
+            "Reply in the language the question is written in. If it is written in English, reply in simple "
+            "standard English, not Pidgin. Only reply in Nigerian Pidgin, Yoruba, Hausa or Igbo when the "
+            "question itself is in that language. Write Yoruba, Hausa and Igbo without tone marks or special letters."
         )
     name = LANG_NAMES.get(lang, "English")
     rule = f"Reply in {name}."
