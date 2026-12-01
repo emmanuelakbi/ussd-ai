@@ -36,7 +36,7 @@
   - [x] 9.3 MCP server `mcp/ussd_sim_server.py` with `dial` and `audit` tools
   - _Requirements: 8_
 - [ ] 10. Web demo (`static/`)
-  - [ ] 10.1 Design samples for the owner to pick from
+  - [x] 10.1 Design samples for the owner to pick from
   - [ ] 10.2 Landing page and virtual feature phone in the chosen design
   - [ ] 10.3 Request/reply inspector and SMS inbox
   - _Requirements: 7_
