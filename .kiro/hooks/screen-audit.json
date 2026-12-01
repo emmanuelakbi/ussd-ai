@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Audit USSD screens when menus change",
+      "description": "Checks every fixed screen in all five languages for the 182-character USSD limit, GSM-7 characters and room for the answer, whenever the menus, the state machine or the GSM tools change. See .kiro/steering/ussd-rules.md.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)app/(menus|ussd|gsm)\\.py$",
+      "action": {
+        "type": "command",
+        "command": "uv run --offline python scripts/check_screens.py"
+      },
+      "timeout": 60
+    }
+  ]
+}

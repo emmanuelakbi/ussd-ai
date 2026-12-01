@@ -1,0 +1,12 @@
+# Never ignore .kiro/ — the hackathon requires it in the repo.
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.vercel/
+.DS_Store
+.agents/

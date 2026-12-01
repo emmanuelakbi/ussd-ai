@@ -1,0 +1,46 @@
+# Implementation plan: USSD-AI core
+
+- [x] 1. Project setup
+  - [x] 1.1 `pyproject.toml`, `requirements.txt`, MIT `LICENSE`, `.gitignore`, `.env.example`
+  - _Requirements: 8_
+- [x] 2. GSM-7 text tools (`app/gsm.py`)
+  - [x] 2.1 `strip_markdown`, `to_gsm7`, `gsm_length`, `fit`, `split_sms`
+  - [x] 2.2 Property-based tests for every function
+  - _Requirements: 5.2, 5.3, 5.4, 4.2_
+- [x] 3. Menus in five languages (`app/menus.py`)
+  - _Requirements: 1.1, 2.1, 2.2, 2.4_
+- [x] 4. USSD state machine (`app/ussd.py`)
+  - [x] 4.1 Pure `resolve(chain)` following the table in design.md
+  - [x] 4.2 Async `render(state, ...)` with the AI and SMS side effects
+  - [x] 4.3 Unit tests per transition, and a property test that random chains always give valid screens
+  - _Requirements: 1, 3, 4.1, 5.1, 5.2_
+- [x] 5. Safety (`app/safety.py`)
+  - [x] 5.1 Emergency words in five languages, 112 screen, health prompt rule
+  - _Requirements: 6_
+- [x] 6. AI client (`app/ai.py`, `app/prompts.py`)
+  - [x] 6.1 Gemini REST call with time limit, cache and demo mode
+  - [x] 6.2 Timeout and error path tests with a fake transport
+  - _Requirements: 3.2, 3.4, 5.5_
+- [x] 7. SMS (`app/telco.py`, `/sms`)
+  - [x] 7.1 AT sender (live and sandbox) and the simulator outbox
+  - [x] 7.2 Inbound `/sms` handler
+  - _Requirements: 4_
+- [x] 8. FastAPI routes (`app/main.py`)
+  - [x] 8.1 `/ussd`, `/sms`, `/api/sim/ussd`, `/api/sim/sms`, `/health`, static files
+  - [x] 8.2 Simulator rate limit
+  - [x] 8.3 API tests
+  - _Requirements: 7.2, 7.3, 7.5_
+- [x] 9. Kiro tooling
+  - [x] 9.1 `scripts/check_screens.py`
+  - [x] 9.2 Hooks: tests on save, screen audit on save of menu files
+  - [x] 9.3 MCP server `mcp/ussd_sim_server.py` with `dial` and `audit` tools
+  - _Requirements: 8_
+- [ ] 10. Web demo (`static/`)
+  - [ ] 10.1 Design samples for the owner to pick from
+  - [ ] 10.2 Landing page and virtual feature phone in the chosen design
+  - [ ] 10.3 Request/reply inspector and SMS inbox
+  - _Requirements: 7_
+- [ ] 11. Deploy and submit
+  - [ ] 11.1 Vercel deploy with `GEMINI_API_KEY`, check the live URL
+  - [ ] 11.2 Test on the Africa's Talking sandbox simulator
+  - [ ] 11.3 README, `docs/KIRO-USAGE.md`, demo video script, Devpost text

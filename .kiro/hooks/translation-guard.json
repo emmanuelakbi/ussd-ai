@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep the five languages in step",
+      "description": "When the menu file changes, asks the agent to make sure every new or changed string exists in all five languages and stays GSM-7, and to log it for a native-speaker check.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)app/menus\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "app/menus.py was just saved. Check that every field you added or changed exists for all five languages (en, pcm, yo, ha, ig), uses plain letters only (no Yoruba, Hausa or Igbo tone marks or special letters), and keeps the same meaning. Add any new non-English string to docs/TRANSLATIONS.md under 'Needs native-speaker check'. Do not rewrite strings you did not touch."
+      }
+    }
+  ]
+}

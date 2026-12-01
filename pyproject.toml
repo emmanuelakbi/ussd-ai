@@ -1,0 +1,30 @@
+[project]
+name = "ussd-ai"
+version = "0.1.0"
+description = "AI answers on any button phone over USSD and SMS. Kiroween 2026, Resurrection category."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "python-multipart>=0.0.12",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.100",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "mcp>=1.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q --no-header -p no:cacheprovider"
+
+[tool.uv]
+package = false

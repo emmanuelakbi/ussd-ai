@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests when app code is saved",
+      "description": "Runs the fast test suite (unit + Hypothesis property tests) whenever a Python file in app/ or tests/ is saved. Failures go back to the agent so it fixes them before moving on. Requirement 8.1.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(app|tests)/.*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "uv run --offline pytest -x -q --tb=short --hypothesis-profile=fast"
+      },
+      "timeout": 120
+    }
+  ]
+}

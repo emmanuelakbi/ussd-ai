@@ -1,0 +1,73 @@
+# USSD-AI research log
+
+Every fact we checked while planning and building, with the date, the source and what it means for the project. Newest entries go at the bottom of each section.
+
+## R1. Kiroween 2026 rules (checked 2026-12-01)
+
+Source: https://kiroween.devpost.com/rules and https://kiroween.devpost.com/details/credit-info (read in Chrome; plain fetches get HTTP 403).
+
+| Fact | Value | What it means for us |
+|---|---|---|
+| Submission deadline | Fri 4 Dec 2026, 2:00 pm PT = **11:00 pm WAT** | The Google AI chat said 10 pm WAT. That was wrong. Aim to submit by 6 pm WAT anyway. No late entries, no edits after the deadline. |
+| Credit request deadline | Tue 1 Dec 2026, 12:00 pm PT = **9:00 pm WAT** | 4,000 free Kiro credits. Needs Devpost registration, Kiro user ID, a 2–3 sentence project description naming one category, then an ID check (selfie + government ID). Review takes up to 48 business hours and the code comes up to 3 business days after the ID check, and codes must be redeemed by Fri 4 Dec. The code may arrive too late, so the build must not depend on it. |
+| Categories | Resurrection, Frankenstein, Skeleton Crew, Costume Contest | We enter **Resurrection**: "Bring your favorite dead technology back to life. Reimagine obsolete tech with today's innovations." |
+| Eligibility | Nigeria is not on the excluded list | OK to enter. Teams of up to 3 are allowed. |
+| Must be new | Built after 30 Oct 2026, disclose any pre-existing code | Everything in this repo is new, started 1 Dec 2026. |
+| Repo | Public GitHub repo, open-source licence visible in the About section, `/.kiro` folder at the root and never gitignored | MIT licence. `.kiro/` committed. |
+| App URL | A working URL judges can use free until 29 Jan 2027 | The site must keep working through the judging period, so we need free hosting that does not sleep and an AI key with a free tier. |
+| Video | Under 3 minutes, public on YouTube, no copyrighted music | Record on Friday. Use royalty-free or no music. |
+| Write-up | How Kiro was used: IDE/CLI/Web/Crew, custom agents, hooks, specs, steering, MCP, property-based testing, powers | We plan to show steering, a spec, hooks, our own MCP server, and property-based tests (Hypothesis). |
+| Judging | Stage 1 pass/fail on theme and Kiro use. Stage 2: Impact, Technical use of Kiro, Design, Innovation, Presentation, 20% each | Design and the video together are 40% of the score, so the web demo needs to look polished. |
+| Bonus prizes | Blog post (top 100), Social Blitz (#KiroweenHackathon26 at the start of the post), Best Demo, Startup, Student, Kiro Crew app | The blog post and social post are cheap extras for Friday. |
+
+## R2. Africa's Talking USSD (checked 2026-12-01)
+
+Source: https://developers.africastalking.com/docs/ussd/overview and /docs/ussd/handle_sessions (read in Chrome; curl gets HTTP 403).
+
+- Africa's Talking (AT) sends a form-encoded POST to our callback with `sessionId`, `phoneNumber`, `networkCode`, `serviceCode` and `text`.
+- `text` is empty on the first request. After that it holds **every input in the session joined with `*`**, for example `1*What is osmosis`. So the server can work out where the user is from `text` alone, without storing anything.
+- The reply is plain text. It starts with `CON` (keep the session open) or `END` (close it).
+- **Our app must answer within 10 seconds.** The Google AI chat said 20–30 seconds. That was wrong. So the AI call needs a hard time limit of about 6–7 seconds and a friendly fallback screen.
+- A web simulator exists at https://developers.africastalking.com/simulator (needs an AT sandbox account). It is free, so the real AT test is still free.
+
+## R3. Google Gemini API free tier (checked 2026-12-01)
+
+Source: https://aistudio.google.com/docs/pricing (ai.google.dev/gemini-api/docs/pricing redirects there).
+
+- **`gemini-2.5-flash`, the model the Google AI chat suggested, is deprecated.** From 1 Dec 2026, calls to it are routed to `gemini-3.5-flash-lite` and billed at that model's rates.
+- Models with a free tier today: `gemini-3.5-flash-lite` ("optimized for high-volume agentic tasks, translation, and simple data processing"), `gemini-3.8-flash`, `gemini-4-hydrogen`.
+- Not free: `gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`.
+- Decision: use `gemini-3.5-flash-lite` by default (fast, free, good at translation, which matters for Pidgin, Yoruba, Hausa and Igbo). The model name is a setting (`GEMINI_MODEL`), so we can switch to `gemini-3.8-flash` without code changes.
+- Free-tier limits per minute and per day are shown in AI Studio, not on the public page. Unverified. We cache repeated questions to stay well under them.
+
+## R4. What already exists (from the Google AI chat, not re-checked)
+
+- SMS-to-AI bots on Twilio or AT and old Wikipedia-over-SMS services exist. Rules only require new code, so this does not block us.
+- No Kiroween 2025 winner used USSD. Resurrection winners were Faxi (fax for seniors) and Dark Ledger (COBOL payroll on Base).
+- Unverified: we did not open the Kiroween 2026 project gallery to check for USSD entries.
+
+## R5. Hosting (checked 2026-12-01)
+
+- Vercel CLI is installed and signed in as `emmanuelakbi` on this Mac. GitHub CLI is signed in as `emmanuelakbi`.
+- Vercel runs FastAPI as a Python function. It does not sleep like Render's free tier, which can take about 50 seconds to wake, far beyond the 10-second USSD limit.
+- Serverless functions do not keep memory between requests. Our design keeps no session state on the server (see R2), so this is fine.
+
+## R7. Africa's Talking SMS sending (checked 2026-12-01)
+
+Source: https://developers.africastalking.com/docs/sms/sending/bulk and /docs/sms/sending/bulk_(legacy)
+
+- The new JSON endpoint `version1/messaging/bulk` says its sandbox is "coming soon". It also requires a sender ID.
+- The legacy form endpoint works in both places: live `https://api.africastalking.com/version1/messaging` and sandbox `https://api.sandbox.africastalking.com/version1/messaging`. Fields: `username`, `to`, `message`, optional `from`. Header: `apiKey`. We use this one.
+- Success status codes per recipient: 100 Processed, 101 Sent, 102 Queued. 405 means insufficient balance and 406 means the user is blacklisted.
+
+## R8. Local machine notes (checked 2026-12-01)
+
+- Port 8000 on this Mac is taken by Docker, so the local server runs on **8055**.
+- The `mcp` Python package is now version 2.x. `FastMCP` was renamed to `MCPServer` (`from mcp.server.mcpserver import MCPServer`).
+
+## R6. Kiro hook file format (checked 2026-12-01)
+
+Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/
+
+- Since Kiro IDE 1.0, each hook file is `.kiro/hooks/<id>.json` with `{"version": "v1", "hooks": [...]}`. Triggers are PascalCase (`PostFileSave`, `Stop`, `PreToolUse`, ...). An action is `{"type": "command", "command": ...}` or `{"type": "agent", "prompt": ...}`.
+- A command hook's stdout goes to the agent on exit code 0. On any other exit code its stderr is sent to the agent as an error.

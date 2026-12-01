@@ -1,0 +1,80 @@
+import asyncio
+import json
+
+import httpx
+import pytest
+
+from app.ai import AIClient, AIUnavailable
+
+
+def gemini_reply(text: str) -> dict:
+    return {"candidates": [{"content": {"parts": [{"text": text}]}}]}
+
+
+def client_with(handler, timeout=6.5) -> AIClient:
+    return AIClient(api_key="test-key", timeout=timeout, transport=httpx.MockTransport(handler))
+
+
+async def test_calls_gemini_with_prompt_and_key():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["url"] = str(request.url)
+        seen["key"] = request.headers["x-goog-api-key"]
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, json=gemini_reply("Plants need nitrogen."))
+
+    ai = client_with(handler)
+    ans = await ai.answer("short", "2", "pcm", True, ("Why my maize yellow",))
+    assert ans.text == "Plants need nitrogen." and ans.source == "gemini"
+    assert "gemini-3.5-flash-lite:generateContent" in seen["url"]
+    assert seen["key"] == "test-key"
+    system = seen["body"]["systemInstruction"]["parts"][0]["text"]
+    assert "Nigerian Pidgin" in system and "100 characters" in system and "farmers" in system
+
+
+async def test_second_identical_question_comes_from_cache():
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        return httpx.Response(200, json=gemini_reply("Answer."))
+
+    ai = client_with(handler)
+    await ai.answer("short", "1", "en", False, ("q",))
+    again = await ai.answer("short", "1", "en", False, ("q",))
+    assert again.source == "cache" and len(calls) == 1
+
+
+async def test_http_error_raises_unavailable():
+    ai = client_with(lambda r: httpx.Response(429, json={"error": "quota"}))
+    with pytest.raises(AIUnavailable):
+        await ai.answer("short", "1", "en", False, ("q",))
+
+
+async def test_timeout_raises_unavailable():
+    async def slow(request):
+        await asyncio.sleep(1)
+        return httpx.Response(200, json=gemini_reply("late"))
+
+    ai = client_with(slow, timeout=0.05)
+    with pytest.raises(AIUnavailable):
+        await ai.answer("short", "1", "en", False, ("q",))
+
+
+async def test_empty_or_malformed_reply_raises_unavailable():
+    for payload in ({"candidates": []}, gemini_reply("   "), {"nope": 1}):
+        ai = client_with(lambda r, p=payload: httpx.Response(200, json=p))
+        with pytest.raises(AIUnavailable):
+            await ai.answer("short", "1", "en", False, ("q",))
+
+
+async def test_thought_parts_are_skipped():
+    payload = {"candidates": [{"content": {"parts": [{"text": "thinking...", "thought": True}, {"text": "Final."}]}}]}
+    ai = client_with(lambda r: httpx.Response(200, json=payload))
+    assert (await ai.answer("short", "1", "en", False, ("q",))).text == "Final."
+
+
+async def test_demo_mode_without_key():
+    ans = await AIClient(api_key=None).answer("short", "1", "en", False, ("What is osmosis",))
+    assert ans.source == "demo" and "What is osmosis" in ans.text
