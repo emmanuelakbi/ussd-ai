@@ -114,7 +114,7 @@
       }
       return setGuide({
         step: "Step 1 of 4",
-        title: "Press Call to dial.",
+        title: "Press the green key to dial.",
         text: "This sends <span translate=\"no\">*384*55#</span> to the network, the same as dialling on a real phone.",
         actions: [optButton("", "Dial *384*55#", () => phone.dial(), true)],
       });
@@ -148,7 +148,7 @@
         return setGuide({
           step: "Step 4 of 4",
           title: "The full answer is on its way.",
-          text: "Press OK. The phone then shows a new message. It also appears below, under “Behind the screen”.",
+          text: "Press OK, or the green key. The phone then shows a new message. It also appears below, under “Behind the screen”.",
           actions: [optButton("", "OK", () => phone.send(), true)],
           tip: false,
         });

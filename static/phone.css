@@ -48,32 +48,37 @@
 .bars { display: inline-flex; gap: 1px; align-items: flex-end; height: 10px; margin: 0 2px; }
 .bars i { display: block; width: 3px; background: currentColor; }
 .bars i:nth-child(1) { height: 3px; } .bars i:nth-child(2) { height: 5px; } .bars i:nth-child(3) { height: 7px; } .bars i:nth-child(4) { height: 10px; opacity: 0.35; }
-.vs-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 192px; text-align: center; gap: 6px; }
+.vs-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 160px; text-align: center; gap: 6px; }
 .vs-logo { font-size: 44px; letter-spacing: 2px; }
 .vs-hint { font-size: 19px; }
 .vs-dial { font-size: 32px; min-height: 32px; letter-spacing: 1px; }
 .vs-badge { font-size: 19px; padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px; }
-.vs-running { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 192px; gap: 12px; font-size: 21px; }
+.vs-running { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 160px; gap: 12px; font-size: 21px; }
 .vs-spinner { width: 26px; height: 26px; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: vs-spin 0.8s linear infinite; }
 .vs-ussd { font-size: 21px; }
 .vs-input { margin-top: 6px; padding: 2px 4px; border: 1px solid currentColor; min-height: 26px; font-size: 21px; }
 .vs-input .pending { text-decoration: underline; }
 .vs-mode { float: right; font-size: 16px; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; margin-left: 6px; }
 .vs-sms { font-size: 20px; }
+.vs-soft { position: sticky; bottom: -8px; display: flex; justify-content: space-between; margin: 8px -9px -8px; padding: 2px 9px 4px; background: var(--ph-screen); border-top: 1px solid currentColor; font-size: 19px; min-height: 26px; }
 .vs-sms-head { font-size: 17px; border-bottom: 1px solid currentColor; margin-bottom: 4px; }
 .caret { display: inline-block; width: 8px; height: 17px; background: currentColor; vertical-align: -2px; animation: vs-blink 1s steps(2) infinite; }
 
 .vphone button { font-family: "Archivo", system-ui, sans-serif; cursor: pointer; border: 0; transition: background-color .12s ease-out, transform .06s ease-out; }
-.vphone-soft { display: grid; grid-template-columns: 1fr 52px 1fr; align-items: center; gap: 8px; margin: 14px 0 8px; }
-.vphone-softkey { height: 36px; border-radius: 10px; background: var(--ph-key); color: var(--ph-key-ink); font-size: 14px; font-weight: 700; }
-.vphone-softkey:empty { visibility: hidden; }
-.vphone-nav { height: 40px; border-radius: 20px; background: var(--ph-key); display: grid; place-items: center; }
-.vphone-nav svg { width: 18px; height: 18px; stroke: var(--ph-key-sub); }
-.vphone-calls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-.vphone-call, .vphone-end { height: 38px; border-radius: 10px; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 700; }
-.vphone-call { background: var(--ph-call); border: 2px solid #ffffff !important; }
-.vphone-end { background: var(--ph-end); border: 2px solid #ffffff !important; }
-.vphone-call svg, .vphone-end svg { width: 18px; height: 18px; }
+.vphone-soft {
+  display: grid; grid-template-columns: 1fr 64px 1fr; grid-template-rows: 36px 36px;
+  gap: 8px 12px; align-items: stretch; margin: 14px 0 12px;
+}
+.vphone-softkey { border-radius: 10px; background: var(--ph-key); display: grid; place-items: center; }
+.vphone-softkey span { width: 26px; height: 4px; border-radius: 2px; background: var(--ph-key-sub); }
+.vphone-softkey.left { grid-column: 1; grid-row: 1; }
+.vphone-softkey.right { grid-column: 3; grid-row: 1; }
+.vphone-nav { grid-column: 2; grid-row: 1 / span 2; border-radius: 50%; background: var(--ph-key); display: grid; place-items: center; }
+.vphone-nav span { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--ph-key-sub); }
+.vphone-call, .vphone-end { border-radius: 10px; color: #ffffff; display: grid; place-items: center; }
+.vphone-call { grid-column: 1; grid-row: 2; background: var(--ph-call); border: 2px solid #ffffff !important; }
+.vphone-end { grid-column: 3; grid-row: 2; background: var(--ph-end); border: 2px solid #ffffff !important; }
+.vphone-call svg, .vphone-end svg { width: 20px; height: 20px; }
 .vphone-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; }
 .vphone-key {
   height: 46px; border-radius: 10px; background: var(--ph-key); color: var(--ph-key-ink);

@@ -62,18 +62,18 @@
     screen.setAttribute("role", "status");
     screen.setAttribute("aria-live", "polite");
     bezel.append(screen);
+    // Real button-phone layout: two blank soft keys (their labels show at the bottom of the
+    // screen), a round navigation key in the middle, and the green and red keys below them.
     const soft = el("div", "vphone-soft");
-    const btnLeft = el("button", "vphone-softkey");
-    const nav = el("button", "vphone-nav", ICON.circle);
+    const btnLeft = el("button", "vphone-softkey left", "<span></span>");
+    const nav = el("button", "vphone-nav", "<span></span>");
     nav.setAttribute("aria-label", "Scroll the screen");
-    const btnRight = el("button", "vphone-softkey");
-    soft.append(btnLeft, nav, btnRight);
-    const calls = el("div", "vphone-calls");
-    const btnCall = el("button", "vphone-call", ICON.phone + "<span>Call</span>");
-    const btnEnd = el("button", "vphone-end", ICON.end + "<span>End</span>");
-    btnCall.setAttribute("aria-label", "Call or send");
-    btnEnd.setAttribute("aria-label", "End the session");
-    calls.append(btnCall, btnEnd);
+    const btnRight = el("button", "vphone-softkey right", "<span></span>");
+    const btnCall = el("button", "vphone-call", ICON.phone);
+    const btnEnd = el("button", "vphone-end", ICON.end);
+    btnCall.setAttribute("aria-label", "Green key: call or send");
+    btnEnd.setAttribute("aria-label", "Red key: end the session");
+    soft.append(btnLeft, nav, btnRight, btnCall, btnEnd);
     const pad = el("div", "vphone-pad");
     KEYS.forEach(([k, sub]) => {
       const b = el("button", "vphone-key", `<b>${k}</b><small>${sub}</small>`);
@@ -82,8 +82,15 @@
       pad.append(b);
     });
     [btnLeft, nav, btnRight, btnCall, btnEnd].forEach((b) => (b.type = "button"));
+    const labels = { left: "", right: "" };
+    const setSoft = (left, right) => {
+      labels.left = left;
+      labels.right = right;
+      btnLeft.setAttribute("aria-label", left ? `Left soft key: ${left}` : "Left soft key");
+      btnRight.setAttribute("aria-label", right ? `Right soft key: ${right}` : "Right soft key");
+    };
     pad.querySelectorAll("button").forEach((b) => (b.type = "button"));
-    body.append(speaker, brand, bezel, soft, calls, pad);
+    body.append(speaker, brand, bezel, soft, pad);
     root.append(body);
 
     const now = () => new Date().toTimeString().slice(0, 5);
@@ -115,28 +122,25 @@
       let html = status();
       if (state.mode === "idle") {
         html += `<div class="vs-idle">${state.unread ? `<div class="vs-badge">1 new message</div>` : ""}<div class="vs-hint">${state.input ? "" : "Dial " + CODE}</div><div class="vs-dial">${esc(state.input)}</div></div>`;
-        btnLeft.textContent = state.unread && !state.input ? "Read" : state.input ? "Call" : "";
-        btnRight.textContent = state.input ? "Clear" : "Inbox";
+        setSoft(state.unread && !state.input ? "Read" : "", state.input ? "Clear" : "Inbox");
       } else if (state.mode === "running") {
         html += `<div class="vs-running"><div class="vs-spinner"></div>USSD code running…</div>`;
-        btnLeft.textContent = "";
-        btnRight.textContent = "";
+        setSoft("", "");
       } else if (state.mode === "session") {
         html += `<div class="vs-ussd">${esc(state.screen)}</div>`;
         if (state.kind === "CON") {
           const mode = state.textMode === "abc" ? (shouldCap() ? "Abc" : "abc") : "123";
           html += `<div class="vs-input"><span class="vs-mode">${mode}</span>${esc(state.input)}<span class="pending">${esc(pendingChar())}</span><span class="caret"></span></div>`;
         }
-        btnLeft.textContent = state.kind === "CON" ? "Send" : "OK";
-        btnRight.textContent = state.kind === "CON" ? (fullInput() ? "Clear" : "Cancel") : "";
+        setSoft(state.kind === "CON" ? "Send" : "OK", state.kind === "CON" ? (fullInput() ? "Clear" : "Cancel") : "");
       } else if (state.mode === "inbox") {
         const m = state.inbox[state.inbox.length - 1];
         html += m
           ? `<div class="vs-sms"><div class="vs-sms-head">From: USSD-AI, ${m.parts.length} part${m.parts.length > 1 ? "s" : ""}</div>${esc(m.message)}</div>`
           : `<div class="vs-running">No messages</div>`;
-        btnLeft.textContent = "Back";
-        btnRight.textContent = "";
+        setSoft("Back", "");
       }
+      html += `<div class="vs-soft"><span>${esc(labels.left)}</span><span>${esc(labels.right)}</span></div>`;
       screen.innerHTML = html;
       screen.scrollTop = state.mode === "inbox" ? 0 : screen.scrollHeight;
       root.dataset.mode = state.mode;
@@ -294,9 +298,9 @@
       if (b) press(b.dataset.key);
     });
     btnCall.onclick = send;
-    btnLeft.onclick = send;
+    btnLeft.onclick = () => labels.left && send();
     btnEnd.onclick = endSession;
-    btnRight.onclick = clearKey;
+    btnRight.onclick = () => labels.right && clearKey();
     nav.onclick = () => (screen.scrollTop += 40);
 
     root.tabIndex = 0;
