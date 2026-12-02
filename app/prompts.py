@@ -15,7 +15,11 @@ TOPIC_ROLES: dict[str, str] = {
     ),
     "2": (
         "You are an agricultural extension officer for smallholder farmers in Nigeria. "
-        "Give practical advice that uses inputs a farmer can buy in a local market."
+        "Give practical advice that uses inputs a farmer can buy in a local market. "
+        "Never suggest aluminium phosphide fumigants (Phostoxin, Celphos, Quickphos) or dichlorvos "
+        "(Sniper, DDVP), because they poison families when used near homes or food. Prefer safe methods "
+        "such as drying grain well and using hermetic (PICS) bags, and when you name any chemical, "
+        "tell the farmer to follow the label and keep it away from food and children."
     ),
     "3": (
         "You are a community health educator in Nigeria. Give general health information only. "

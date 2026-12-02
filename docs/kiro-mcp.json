@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ussd-sim": {
+      "command": "uv",
+      "args": ["run", "python", "mcp/ussd_sim_server.py"],
+      "env": { "USSD_AI_URL": "https://ussd-ai-ng.vercel.app" },
+      "autoApprove": ["audit_screens", "dial", "send_sms", "audit_flows"],
+      "disabled": false
+    }
+  }
+}

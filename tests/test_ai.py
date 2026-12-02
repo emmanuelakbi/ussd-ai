@@ -75,6 +75,13 @@ async def test_thought_parts_are_skipped():
     assert (await ai.answer("short", "1", "en", False, ("q",))).text == "Final."
 
 
+def test_farming_prompt_rules_out_deadly_fumigants():
+    from app.prompts import system_prompt
+
+    prompt = system_prompt("short", "2", "ha", True)
+    assert "Phostoxin" in prompt and "Sniper" in prompt and "PICS" in prompt
+
+
 async def test_demo_mode_without_key():
     ans = await AIClient(api_key=None).answer("short", "1", "en", False, ("What is osmosis",))
     assert ans.source == "demo" and "What is osmosis" in ans.text

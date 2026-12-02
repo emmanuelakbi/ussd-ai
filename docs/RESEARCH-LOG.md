@@ -79,6 +79,16 @@ Source: https://vercel.com/docs/frameworks/backend/fastapi
 - Chrome delays lazy-loaded images in background tabs. Screenshots taken that way show blank photo cards, but the images load normally in a visible tab.
 - Photos converted to WebP: 2.7 MB of JPEG became about 1.1 MB.
 
+## R11. Going live (checked 2026-12-02)
+
+- **Live address: https://ussd-ai-ng.vercel.app** (Vercel project `ussd-ai`, team "aikeedo's projects"). `ussd-ai.vercel.app` already belongs to someone else's app (a Kenyan "AI Assistant" USSD demo), so we do not use it. `ussd-ai-topaz.vercel.app` also points to our site.
+- The project is connected to the GitHub repo, so every push to `main` deploys by itself.
+- Per-deployment addresses (`ussd-xxxx-aikeedos-projects.vercel.app`) ask for a Vercel login. The production addresses above are public.
+- Gemini key: created 2026-12-01 in Google AI Studio, project "Gemini API" (`gen-lang-client-0872399847`, **free tier, no billing**), stored only in `.env` (git-ignored) and as a Vercel secret. The AI Studio dialog defaults to the "Elementor Map API" project, which has billing on; we switched it. A first key was shown in a tool log by mistake and deleted straight away.
+- Live speed: menus answer instantly, AI screens in 0.6 to 1.8 seconds. The MCP `audit_flows` tool dialled 4 journeys in all 5 languages on the live site: no broken screens, slowest 1.1 s.
+- **Safety finding:** asked in Hausa how to protect stored maize, the AI recommended Phostoxin (aluminium phosphide), a fumigant that kills people when used near homes. The farming prompt now rules out aluminium phosphide and dichlorvos (Sniper/DDVP) and prefers drying and PICS hermetic bags. Re-tested in Hausa, English and Pidgin: the chemicals now appear only as warnings ("do not use").
+- Rate limiting is per server instance. On Vercel each instance has its own count, so the limit is looser than 60 AI answers per 10 minutes per visitor. Free-tier Gemini quota numbers are not public; watch AI Studio > Usage during judging.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/

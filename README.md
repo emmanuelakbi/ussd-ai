@@ -4,7 +4,7 @@
 
 USSD-AI lets anyone with a basic button phone ask an AI for help, with no data, no smartphone and no app. Dial the code, pick a topic, type a question, and get a short answer on the USSD screen. Press 1 to get the full answer by SMS.
 
-- **Live demo:** https://ussd-ai.vercel.app (a working virtual feature phone, no SIM needed)
+- **Live demo:** https://ussd-ai-ng.vercel.app (a working virtual feature phone, no SIM needed)
 - **Kiroween 2026 category:** Resurrection. USSD and SMS are 1990s GSM technology. We brought them back with AI.
 
 ## What it does
