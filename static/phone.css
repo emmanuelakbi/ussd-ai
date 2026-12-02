@@ -42,7 +42,9 @@
   color: var(--ph-screen-ink);
   font: 21px/1.08 var(--ph-font);
   white-space: pre-wrap; word-break: break-word;
+  display: flex; flex-direction: column;
 }
+.vphone-screen > * { flex: none; }
 .vphone-screen::-webkit-scrollbar { display: none; }
 .vs-status { display: flex; justify-content: space-between; font-size: 17px; margin-bottom: 4px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .bars { display: inline-flex; gap: 1px; align-items: flex-end; height: 10px; margin: 0 2px; }
@@ -60,7 +62,7 @@
 .vs-input .pending { text-decoration: underline; }
 .vs-mode { float: right; font-size: 16px; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; margin-left: 6px; }
 .vs-sms { font-size: 20px; }
-.vs-soft { position: sticky; bottom: -8px; display: flex; justify-content: space-between; margin: 8px -9px -8px; padding: 2px 9px 4px; background: var(--ph-screen); border-top: 1px solid currentColor; font-size: 19px; min-height: 26px; }
+.vs-soft { position: sticky; bottom: -8px; display: flex; justify-content: space-between; margin: auto -9px -8px; margin-top: auto; padding-top: 2px; padding: 2px 9px 4px; background: var(--ph-screen); border-top: 1px solid currentColor; font-size: 19px; min-height: 26px; }
 .vs-sms-head { font-size: 17px; border-bottom: 1px solid currentColor; margin-bottom: 4px; }
 .caret { display: inline-block; width: 8px; height: 17px; background: currentColor; vertical-align: -2px; animation: vs-blink 1s steps(2) infinite; }
 
