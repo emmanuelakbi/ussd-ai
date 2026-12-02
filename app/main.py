@@ -169,6 +169,8 @@ async def sim_ussd(body: SimUssd, request: Request):
         "source": reply.source,
         "screen": state.screen,
         "lang": state.lang,
+        "topic": state.topic,
+        "questions": len(state.questions),
         "request": {
             "sessionId": body.sessionId,
             "serviceCode": body.serviceCode,

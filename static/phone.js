@@ -1,129 +1,138 @@
 /* USSD-AI virtual feature phone.
- * mountPhone(el, {mode: "api" | "canned", onExchange, onSms})
+ * mountPhone(el, {mode: "api" | "canned", onExchange, onSms, onState})
  * "api" posts the session chain to /api/sim/ussd exactly like Africa's Talking would.
- * "canned" runs a tiny offline copy of the menu for design samples.
+ * Keys type letters like a real button phone: press 2 once for A, twice for B. # switches abc/123.
  */
 (function () {
   const CODE = "*384*55#";
   const KEYS = [
-    ["1", ""], ["2", "abc"], ["3", "def"],
+    ["1", ".,?"], ["2", "abc"], ["3", "def"],
     ["4", "ghi"], ["5", "jkl"], ["6", "mno"],
     ["7", "pqrs"], ["8", "tuv"], ["9", "wxyz"],
-    ["*", "+"], ["0", "_"], ["#", ""],
+    ["*", ""], ["0", "space"], ["#", "abc 123"],
   ];
+  const LETTERS = { 1: ".,?!'-1", 2: "abc2", 3: "def3", 4: "ghi4", 5: "jkl5", 6: "mno6", 7: "pqrs7", 8: "tuv8", 9: "wxyz9", 0: " 0" };
+  const TAP_MS = 900;
+  const MAX_INPUT = 160;
 
-  // ---------- canned server (design samples only) ----------
-  const CANNED = {
-    main: "USSD-AI: ask anything, no data needed\n1. Study help\n2. Farming\n3. Health\n4. Business & money\n5. Language",
-    topics: { 1: "Study help", 2: "Farming", 3: "Health", 4: "Business & money" },
-    questions: {
-      1: "What is osmosis?",
-      2: "Why are my cassava leaves yellow?",
-      3: "My child has fever. What do I do?",
-      4: "How do I keep sales records?",
-    },
-    answers: {
-      1: "Osmosis is water moving through a thin skin from a weak to a strong solution, like dry beans swelling in water.",
-      2: "Likely low nitrogen or cassava mosaic. Add NPK 15-15-15 and pull out plants with twisted, patchy leaves.",
-      3: "Give water, light clothes and a lukewarm sponge bath. See a health worker if it lasts 2 days or the child is weak.",
-      4: "Use a notebook: date, item, quantity, price. Add up each night. Keep credit sales on their own page.",
-    },
-    sms: {
-      1: "USSD-AI Study: Osmosis is the movement of water through a semi-permeable membrane from a dilute solution to a concentrated one. Example: put dry beans in water and they swell. In plants, roots take in water by osmosis. WAEC tip: always mention the membrane and the direction of movement.",
-      2: "USSD-AI Farming: Yellow cassava leaves usually mean low nitrogen, poor drainage or cassava mosaic disease. Apply NPK 15-15-15 near the roots after rain. Pull out and burn plants with twisted, patchy leaves so it does not spread. Next season plant clean cuttings from healthy fields.",
-      3: "USSD-AI Health: For a child's fever give plenty of water or breast milk, dress them lightly and sponge with lukewarm water. Go to a clinic today if the fever lasts 2 days, the child is very weak, has a stiff neck, fits or cannot drink. For an emergency call 112.",
-      4: "USSD-AI Business: Keep one notebook. Each sale: date, item, quantity, price, cash or credit. Add up every night and write the total. Put credit sales on a separate page with the buyer's name and phone. Count your stock every Saturday so you know what sells.",
-    },
-    options: "1. Full answer by SMS\n2. Ask more\n0. Exit",
+  const svg = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const ICON = {
+    phone: svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+    end: svg('<path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" x2="2" y1="2" y2="22"/>'),
+    circle: svg('<circle cx="12" cy="12" r="9"/>'),
   };
 
+  // ---------- canned server (offline design samples only) ----------
   function cannedServer(text) {
+    const main = "USSD-AI: ask anything, no data needed\n1. Study help\n2. Farming\n3. Health\n4. Business & money\n5. Language";
     const t = text === "" ? [] : text.split("*");
-    const reply = (kind, body, extra) => Object.assign({ kind, body, reply: kind + " " + body, chars: body.length, limit: 182, ms: 40 + Math.round(Math.random() * 30), source: "canned", sms: [] }, extra || {});
-    if (t.length === 0) return reply("CON", CANNED.main);
-    const topic = t[0];
-    if (topic === "5") return reply("CON", "Language / Ede / Harshe / Asusu\n1. English\n2. Pidgin\n3. Yoruba\n4. Hausa\n5. Igbo\n0. Back");
-    if (!CANNED.topics[topic]) return reply("CON", "Invalid choice. Try again.\n" + CANNED.main);
-    if (t.length === 1) return reply("CON", CANNED.topics[topic] + ": type your question\n00. Main menu");
-    if (t.length === 2) return reply("CON", CANNED.answers[topic] + "\n" + CANNED.options, { source: "gemini", ms: 900 + Math.round(Math.random() * 600) });
-    if (t[2] === "1") {
-      const msg = CANNED.sms[topic];
-      return reply("END", "Full answer sent by SMS. Thank you for using USSD-AI. Dial again anytime.", { sms: [{ message: msg, parts: splitSms(msg) }], ms: 1400 });
-    }
-    if (t[2] === "2") return reply("CON", "Type your next question\n00. Main menu");
-    return reply("END", "Thank you for using USSD-AI. Dial again anytime.");
+    const r = (kind, body, extra) => Object.assign({ kind, body, reply: kind + " " + body, chars: body.length, limit: 182, ms: 60, source: "static", screen: "MAIN", sms: [] }, extra || {});
+    if (t.length === 0) return r("CON", main);
+    if (t.length === 1) return r("CON", "Study help: type your question\n00. Main menu", { screen: "ASK" });
+    if (t.length === 2) return r("CON", "Osmosis is water moving through a thin skin from a weak to a strong solution.\n1. Full answer by SMS\n2. Ask more\n0. Exit", { screen: "ANSWER", source: "demo" });
+    return r("END", "Thank you for using USSD-AI. Dial again anytime.", { screen: "EXIT" });
   }
 
-  function splitSms(text) {
-    if (text.length <= 160) return [text];
-    const parts = [];
-    for (let i = 0; i < text.length; i += 153) parts.push(text.slice(i, i + 153));
-    return parts;
-  }
-
-  // ---------- phone ----------
   function el(tag, cls, html) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (html != null) e.innerHTML = html;
     return e;
   }
-  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const isAskScreen = (body) => {
+    const lines = (body || "").trim().split("\n");
+    return /^00\./.test(lines[lines.length - 1] || "");
+  };
 
   function mountPhone(root, opts) {
-    opts = Object.assign({ mode: "api", endpoint: "/api/sim/ussd", carrier: "MTN NG", onExchange() {}, onSms() {} }, opts || {});
+    opts = Object.assign({ mode: "api", endpoint: "/api/sim/ussd", carrier: "MTN NG", onExchange() {}, onSms() {}, onState: null }, opts || {});
     const sessionId = "sim-" + Math.random().toString(36).slice(2, 10);
     const phoneNumber = "+234000" + String(Math.floor(1e6 + Math.random() * 8e6));
-    const state = { mode: "idle", input: "", chain: [], screen: "", kind: "", inbox: [], unread: 0, busy: false, textMode: false };
+    const state = { mode: "idle", input: "", chain: [], screen: "", kind: "", inbox: [], unread: 0, busy: false, textMode: "123", pending: null, last: null };
+    let pendingTimer = null;
 
     root.classList.add("vphone");
     root.innerHTML = "";
     const body = el("div", "vphone-body");
-    const brand = el("div", "vphone-brand", "USSD&middot;AI");
     const speaker = el("div", "vphone-speaker");
+    const brand = el("div", "vphone-brand", "USSD-AI");
     const bezel = el("div", "vphone-bezel");
     const screen = el("div", "vphone-screen");
+    screen.setAttribute("role", "status");
+    screen.setAttribute("aria-live", "polite");
     bezel.append(screen);
     const soft = el("div", "vphone-soft");
-    const btnLeft = el("button", "vphone-softkey", "Send");
-    const nav = el("button", "vphone-nav", "<span></span>");
-    const btnRight = el("button", "vphone-softkey", "Clear");
+    const btnLeft = el("button", "vphone-softkey");
+    const nav = el("button", "vphone-nav", ICON.circle);
+    nav.setAttribute("aria-label", "Scroll the screen");
+    const btnRight = el("button", "vphone-softkey");
     soft.append(btnLeft, nav, btnRight);
     const calls = el("div", "vphone-calls");
-    const btnCall = el("button", "vphone-call", "&#9990;");
-    const btnEnd = el("button", "vphone-end", "&#9990;");
-    btnCall.title = "Call / Send";
-    btnEnd.title = "End";
+    const btnCall = el("button", "vphone-call", ICON.phone + "<span>Call</span>");
+    const btnEnd = el("button", "vphone-end", ICON.end + "<span>End</span>");
+    btnCall.setAttribute("aria-label", "Call or send");
+    btnEnd.setAttribute("aria-label", "End the session");
     calls.append(btnCall, btnEnd);
     const pad = el("div", "vphone-pad");
     KEYS.forEach(([k, sub]) => {
       const b = el("button", "vphone-key", `<b>${k}</b><small>${sub}</small>`);
       b.dataset.key = k;
+      b.setAttribute("aria-label", sub ? `${k}, ${sub}` : k);
       pad.append(b);
     });
+    [btnLeft, nav, btnRight, btnCall, btnEnd].forEach((b) => (b.type = "button"));
+    pad.querySelectorAll("button").forEach((b) => (b.type = "button"));
     body.append(speaker, brand, bezel, soft, calls, pad);
     root.append(body);
 
     const now = () => new Date().toTimeString().slice(0, 5);
     const status = () => `<div class="vs-status"><span>${opts.carrier} <i class="bars"><i></i><i></i><i></i><i></i></i> 2G</span><span>${now()}</span></div>`;
 
+    function shouldCap() {
+      return state.textMode === "abc" && (state.input === "" || /[.?!]\s$/.test(state.input));
+    }
+    function pendingChar() {
+      if (!state.pending) return "";
+      const set = LETTERS[state.pending.key];
+      const c = set[state.pending.idx % set.length];
+      return shouldCap() ? c.toUpperCase() : c;
+    }
+    function commitPending() {
+      clearTimeout(pendingTimer);
+      if (state.pending) {
+        state.input = (state.input + pendingChar()).slice(0, MAX_INPUT);
+        state.pending = null;
+      }
+    }
+    const fullInput = () => state.input + pendingChar();
+
+    function emit() {
+      if (opts.onState) opts.onState({ mode: state.mode, kind: state.kind, screen: state.screen, input: fullInput(), textMode: state.textMode, unread: state.unread, busy: state.busy, last: state.last });
+    }
+
     function draw() {
       let html = status();
       if (state.mode === "idle") {
-        html += `<div class="vs-idle"><div class="vs-logo">*AI#</div>${state.unread ? `<div class="vs-badge">&#9993; ${state.unread} new message</div>` : ""}<div class="vs-hint">${state.input ? "" : "Dial " + CODE}</div><div class="vs-dial">${esc(state.input)}</div></div>`;
-        btnLeft.textContent = state.unread ? "Read" : "Call";
+        html += `<div class="vs-idle">${state.unread ? `<div class="vs-badge">1 new message</div>` : ""}<div class="vs-hint">${state.input ? "" : "Dial " + CODE}</div><div class="vs-dial">${esc(state.input)}</div></div>`;
+        btnLeft.textContent = state.unread && !state.input ? "Read" : state.input ? "Call" : "";
         btnRight.textContent = state.input ? "Clear" : "Inbox";
       } else if (state.mode === "running") {
-        html += `<div class="vs-running"><div class="vs-spinner"></div>USSD code running...</div>`;
+        html += `<div class="vs-running"><div class="vs-spinner"></div>USSD code running…</div>`;
+        btnLeft.textContent = "";
+        btnRight.textContent = "";
       } else if (state.mode === "session") {
         html += `<div class="vs-ussd">${esc(state.screen)}</div>`;
-        if (state.kind === "CON") html += `<div class="vs-input">${esc(state.input)}<span class="caret"></span></div>`;
+        if (state.kind === "CON") {
+          const mode = state.textMode === "abc" ? (shouldCap() ? "Abc" : "abc") : "123";
+          html += `<div class="vs-input"><span class="vs-mode">${mode}</span>${esc(state.input)}<span class="pending">${esc(pendingChar())}</span><span class="caret"></span></div>`;
+        }
         btnLeft.textContent = state.kind === "CON" ? "Send" : "OK";
-        btnRight.textContent = state.kind === "CON" ? (state.input ? "Clear" : "Cancel") : "";
+        btnRight.textContent = state.kind === "CON" ? (fullInput() ? "Clear" : "Cancel") : "";
       } else if (state.mode === "inbox") {
         const m = state.inbox[state.inbox.length - 1];
         html += m
-          ? `<div class="vs-sms"><div class="vs-sms-head">From: USSD-AI &middot; ${m.parts.length} part${m.parts.length > 1 ? "s" : ""}</div>${esc(m.message)}</div>`
+          ? `<div class="vs-sms"><div class="vs-sms-head">From: USSD-AI, ${m.parts.length} part${m.parts.length > 1 ? "s" : ""}</div>${esc(m.message)}</div>`
           : `<div class="vs-running">No messages</div>`;
         btnLeft.textContent = "Back";
         btnRight.textContent = "";
@@ -131,19 +140,18 @@
       screen.innerHTML = html;
       screen.scrollTop = state.mode === "inbox" ? 0 : screen.scrollHeight;
       root.dataset.mode = state.mode;
-      if (opts.onState) opts.onState({ mode: state.mode, kind: state.kind, screen: state.screen, input: state.input, unread: state.unread });
+      emit();
     }
 
     async function exchange(text) {
       state.busy = true;
       state.mode = "running";
       draw();
-      const started = performance.now();
       let data;
       try {
         if (opts.mode === "canned") {
           data = cannedServer(text);
-          await new Promise((r) => setTimeout(r, data.ms));
+          await new Promise((r) => setTimeout(r, 400));
         } else {
           const res = await fetch(opts.endpoint, {
             method: "POST",
@@ -151,37 +159,48 @@
             body: JSON.stringify({ sessionId, phoneNumber, serviceCode: CODE, text }),
           });
           data = await res.json();
-          if (!res.ok) data = { kind: "END", body: data.error || "Network error. Dial again.", reply: "", chars: 0, ms: 0, sms: [] };
+          if (!res.ok) data = { kind: "END", body: data.error || "Network error. Dial again.", reply: "", chars: 0, ms: 0, sms: [], screen: "ERROR", source: "error" };
         }
       } catch (e) {
-        data = { kind: "END", body: "Connection problem. Please dial again.", reply: "", chars: 0, ms: 0, sms: [] };
+        data = { kind: "END", body: "Connection problem. Please dial again.", reply: "", chars: 0, ms: 0, sms: [], screen: "ERROR", source: "error" };
       }
-      data.clientMs = Math.round(performance.now() - started);
       state.busy = false;
       state.kind = data.kind;
       state.screen = data.body;
       state.mode = "session";
       state.input = "";
-      draw();
-      opts.onExchange({ text, data, sessionId, phoneNumber });
+      state.pending = null;
+      state.textMode = isAskScreen(data.body) ? "abc" : "123";
+      state.last = data;
       (data.sms || []).forEach((m) => {
         state.inbox.push(m);
         state.unread += 1;
-        opts.onSms(m);
       });
+      draw();
+      opts.onExchange({ text, data, sessionId, phoneNumber });
+      (data.sms || []).forEach((m) => opts.onSms(m));
       return data;
     }
 
     function endSession() {
+      commitPending();
       state.mode = "idle";
       state.chain = [];
       state.input = "";
       state.kind = "";
+      state.last = null;
+      draw();
+    }
+
+    function openInbox() {
+      state.mode = "inbox";
+      state.unread = 0;
       draw();
     }
 
     async function send() {
       if (state.busy) return;
+      commitPending();
       if (state.mode === "idle") {
         if (state.unread && !state.input) return openInbox();
         if (state.input.replace(/\s/g, "") === CODE) {
@@ -195,43 +214,73 @@
       }
       if (state.mode === "session") {
         if (state.kind === "END") return endSession();
-        state.chain.push(state.input);
+        state.chain.push(state.input.replace(/\*/g, " ").trim());
         return exchange(state.chain.join("*"));
       }
       if (state.mode === "inbox") return endSession();
     }
 
-    function openInbox() {
-      state.mode = "inbox";
-      state.unread = 0;
+    function clearKey() {
+      if (state.mode === "idle" && !state.input) return openInbox();
+      if (state.mode === "session" && state.kind === "END") return;
+      if (state.mode === "session" && state.kind === "CON" && !fullInput()) return endSession();
+      if (state.pending) {
+        clearTimeout(pendingTimer);
+        state.pending = null;
+      } else {
+        state.input = state.input.slice(0, -1);
+      }
       draw();
     }
 
-    function clearKey() {
-      if (state.mode === "idle" && !state.input) return openInbox();
-      if (state.mode === "session" && state.kind === "CON" && !state.input) return endSession();
-      if (state.mode === "session" && state.kind === "END") return;
-      state.input = state.input.slice(0, -1);
+    function insertRaw(text) {
+      commitPending();
+      state.input = (state.input + text).slice(0, MAX_INPUT);
       draw();
     }
 
     function press(k) {
-      if (state.busy) return;
-      if (state.mode === "inbox") return;
+      if (state.busy || state.mode === "inbox" || state.mode === "running") return;
       if (state.mode === "session" && state.kind === "END") return;
-      if (state.mode === "running") return;
-      state.input += k;
+      if (state.mode === "idle") return insertRaw(k);
+      // In a session, * would split the answer into two inputs on the network, so it types nothing.
+      if (k === "*") return;
+      if (k === "#") {
+        commitPending();
+        state.textMode = state.textMode === "abc" ? "123" : "abc";
+        return draw();
+      }
+      if (state.textMode === "123") return insertRaw(k);
+      if (state.pending && state.pending.key === k) state.pending.idx += 1;
+      else {
+        commitPending();
+        state.pending = { key: k, idx: 0 };
+      }
+      clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(() => {
+        commitPending();
+        draw();
+      }, TAP_MS);
       draw();
     }
 
+    // Replace the current input (used by the page's text box) without sending.
     function typeText(text) {
-      if (state.mode === "idle") { state.input = text; return draw(); }
-      if (state.mode !== "session" || state.kind !== "CON") return;
-      state.input = text;
-      draw();
+      if (state.mode === "idle" || (state.mode === "session" && state.kind === "CON")) {
+        clearTimeout(pendingTimer);
+        state.pending = null;
+        state.input = String(text).slice(0, MAX_INPUT);
+        draw();
+      }
     }
 
-    // Dial the code straight away (used by "Try it" buttons).
+    // Answer the current screen in one go (a menu number or a question).
+    function reply(text) {
+      if (state.busy || state.mode !== "session" || state.kind !== "CON") return;
+      typeText(text);
+      return send();
+    }
+
     async function dial() {
       if (state.busy) return;
       endSession();
@@ -251,15 +300,22 @@
     nav.onclick = () => (screen.scrollTop += 40);
 
     root.tabIndex = 0;
+    root.setAttribute("role", "group");
     root.addEventListener("keydown", (e) => {
-      if (state.mode === "session" && state.kind === "CON" && e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
-        state.input += e.key;
-        draw();
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (state.mode === "session" && state.kind === "CON" && e.key.length === 1 && e.key !== "*") {
+        insertRaw(e.key);
         e.preventDefault();
-      } else if (/^[0-9*#]$/.test(e.key)) press(e.key);
-      else if (e.key === "Enter") send();
-      else if (e.key === "Backspace") clearKey();
-      else if (e.key === "Escape") endSession();
+      } else if (state.mode === "idle" && /^[0-9*#]$/.test(e.key)) {
+        press(e.key);
+        e.preventDefault();
+      } else if (e.key === "Enter") {
+        send();
+        e.preventDefault();
+      } else if (e.key === "Backspace") {
+        clearKey();
+        e.preventDefault();
+      } else if (e.key === "Escape") endSession();
     });
 
     draw();
@@ -267,27 +323,53 @@
 
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const flash = (k) => {
-      const b = pad.querySelector(`[data-key="${CSS.escape(k)}"]`) || (k === "send" ? btnCall : null);
-      if (b) { b.classList.add("pressed"); setTimeout(() => b.classList.remove("pressed"), 180); }
+      const b = k === "send" ? btnCall : pad.querySelector(`[data-key="${CSS.escape(k)}"]`);
+      if (b) {
+        b.classList.add("pressed");
+        setTimeout(() => b.classList.remove("pressed"), 160);
+      }
     };
 
-    // Plays a full journey with visible key presses: steps like ["1", "What is osmosis?", "1"].
+    // Plays a full session with visible key presses: steps like ["1", "What is osmosis?", "1"].
     let demoRun = 0;
     async function demo(steps) {
       const run = ++demoRun;
       const live = () => run === demoRun;
       endSession();
-      for (const k of CODE) { if (!live()) return; flash(k); press(k); await sleep(140); }
-      flash("send"); await send(); await sleep(900);
+      for (const k of CODE) {
+        if (!live()) return;
+        flash(k);
+        insertRaw(k);
+        await sleep(110);
+      }
+      flash("send");
+      await send();
+      await sleep(900);
       for (const step of steps) {
         if (!live() || state.mode !== "session" || state.kind !== "CON") return;
-        if (/^[0-9]{1,2}$/.test(step)) { for (const k of step) { flash(k); press(k); await sleep(250); } }
-        else { for (let i = 1; i <= step.length; i++) { if (!live()) return; typeText(step.slice(0, i)); await sleep(45); } }
-        await sleep(350); if (!live()) return; flash("send"); await send(); await sleep(1800);
+        if (/^[0-9]{1,2}$/.test(step)) {
+          for (const k of step) {
+            flash(k);
+            insertRaw(k);
+            await sleep(260);
+          }
+        } else {
+          for (let i = 1; i <= step.length; i++) {
+            if (!live()) return;
+            typeText(step.slice(0, i));
+            await sleep(40);
+          }
+        }
+        await sleep(350);
+        if (!live()) return;
+        flash("send");
+        await send();
+        await sleep(1800);
       }
     }
+    const stopDemo = () => demoRun++;
 
-    return { send, press, typeText, dial, endSession, openInbox, demo, state, cannedQuestion: (t) => CANNED.questions[t] };
+    return { send, press, typeText, reply, dial, endSession, openInbox, demo, stopDemo, state, focus: () => root.focus({ preventScroll: true }) };
   }
 
   window.mountPhone = mountPhone;

@@ -39,6 +39,7 @@
   - [x] 10.1 Design samples for the owner to pick from
   - [x] 10.2 Landing page and virtual feature phone in the chosen design
   - [x] 10.3 Request/reply inspector and SMS inbox
+  - [x] 10.4 Redesign to the project UI skill: step guide beside the phone, letter typing on the keys, language tabs, design-lint hook
   - _Requirements: 7_
 - [ ] 11. Deploy and submit
   - [ ] 11.1 Vercel deploy with `GEMINI_API_KEY`, check the live URL

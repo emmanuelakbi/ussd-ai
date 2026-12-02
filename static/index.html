@@ -3,192 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>USSD-AI · AI on any phone. Just dial *384*55#</title>
-<meta name="description" content="Ask AI on any button phone over USSD and SMS. No data, no app, no smartphone. English, Pidgin, Yoruba, Hausa and Igbo. Kiroween 2026, Resurrection category.">
-<meta property="og:title" content="USSD-AI · AI on any phone">
+<title>USSD-AI: ask AI from any phone, no data needed</title>
+<meta name="description" content="Dial *384*55# on any button phone, pick a topic and type a question. The answer shows on screen and the full answer arrives by SMS. English, Pidgin, Yoruba, Hausa and Igbo.">
+<meta property="og:title" content="USSD-AI: ask AI from any phone">
 <meta property="og:description" content="Dial *384*55#, ask a question, get the answer on screen and by SMS. No data needed.">
-<meta property="og:image" content="/static/media/farmer-tomatoes.webp">
-<meta name="theme-color" content="#0fb36b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23121a36'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffc93c' font-family='monospace'>*%23</text></svg>">
+<meta property="og:image" content="https://ussd-ai-ng.vercel.app/static/media/og.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='8' y='2' width='16' height='28' rx='4' fill='%230a7d4b'/><rect x='11' y='6' width='10' height='8' rx='1' fill='%23dcebc4'/><g fill='%23ffffff'><circle cx='12.5' cy='19' r='1.3'/><circle cx='16' cy='19' r='1.3'/><circle cx='19.5' cy='19' r='1.3'/><circle cx='12.5' cy='23' r='1.3'/><circle cx='16' cy='23' r='1.3'/><circle cx='19.5' cy='23' r='1.3'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/phone.css">
 <link rel="stylesheet" href="/static/site.css">
 </head>
 <body>
 <a class="skip" href="#try">Skip to the phone</a>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="#top" aria-label="USSD-AI home"><i>*#</i>USSD-AI</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="USSD-AI, back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2" width="16" height="28" rx="4" fill="#0a7d4b"/><rect x="11" y="6" width="10" height="8" rx="1" fill="#dcebc4"/><g fill="#fff"><circle cx="12.5" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/><circle cx="19.5" cy="19" r="1.3"/><circle cx="12.5" cy="23" r="1.3"/><circle cx="16" cy="23" r="1.3"/><circle cx="19.5" cy="23" r="1.3"/></g></svg>
+      <span translate="no">USSD-AI</span>
+    </a>
     <nav class="links" aria-label="Sections">
       <a href="#how">How it works</a>
-      <a href="#who">Who it helps</a>
-      <a href="#inside">Behind the screen</a>
-      <a href="#kiro">Built with Kiro</a>
+      <a href="#topics">Topics</a>
+      <a href="#languages">Languages</a>
+      <a href="#judges">For judges</a>
     </nav>
-    <a class="btn primary small" href="#try">Try the phone</a>
+    <a class="code-link" href="https://github.com/emmanuelakbi/ussd-ai" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      Code on GitHub
+    </a>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero wrap" id="try">
-    <div class="hero-copy reveal">
-      <span class="chip">&#9790; Kiroween 2026 &middot; Resurrecting 2G</span>
-      <h1>AI for <span class="hl">every</span> phone. Just dial <span class="code">*384*55#</span></h1>
-      <p class="lead">Ask a question on any button phone and get the answer on screen in seconds, with the full answer by SMS. No data, no app, no smartphone.</p>
-      <div class="ctas">
-        <button class="btn primary" id="play-demo" type="button">&#9654; Play a demo</button>
-        <button class="btn ghost" id="dial-now" type="button">Dial it yourself</button>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">Ask AI from any phone.</h1>
+      <p class="lead">No data, no app and no smartphone needed. Dial <span class="nowrap" translate="no">*384*55#</span>, pick a topic and type your question. The answer shows on the screen in a few seconds, and the full answer arrives by SMS. It works in English, Pidgin, Yoruba, Hausa and Igbo.</p>
+      <div class="actions">
+        <button class="btn primary" id="dial-now" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Dial <span translate="no">*384*55#</span></span>
+        </button>
+        <button class="btn plain" type="button" data-journey="study">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          Watch a full session
+        </button>
       </div>
-      <div class="langs" aria-label="Languages">
-        <span>English</span><span>Pidgin</span><span>Yoruba</span><span>Hausa</span><span>Igbo</span>
+      <div class="watch">
+        <p id="watch-label">Or watch one in another language:</p>
+        <ul aria-labelledby="watch-label">
+          <li><button type="button" data-journey="farm">Farming, in Pidgin</button></li>
+          <li><button type="button" data-journey="health">Health, in Yoruba</button></li>
+          <li><button type="button" data-journey="money">Money, in Hausa</button></li>
+          <li><button type="button" data-journey="sos">An emergency</button></li>
+        </ul>
       </div>
-      <dl class="stats">
-        <div><dt>0 MB</dt><dd>data needed</dd></div>
-        <div><dt>182</dt><dd>characters a screen</dd></div>
-        <div><dt>&lt;10 s</dt><dd>per answer</dd></div>
-      </dl>
     </div>
 
-    <div class="stage reveal">
-      <figure class="video-card">
-        <video id="hero-video" src="/static/media/lagos-market.mp4" autoplay muted loop playsinline preload="metadata" poster="/static/media/market-okra.webp" aria-hidden="true"></video>
-        <figcaption>Lagos market, where a button phone is still the everyday phone</figcaption>
-      </figure>
-      <div class="phone-col">
-        <div id="phone" aria-label="Virtual feature phone. Click the keys or type on your keyboard."></div>
-        <form class="typebar" id="typebar" autocomplete="off">
-          <label class="sr" for="typebar-input">Type on the phone</label>
-          <input id="typebar-input" placeholder="Dial *384*55# first" maxlength="160" disabled>
-          <button class="btn primary small" type="submit" id="typebar-send">Send</button>
+    <div class="try" id="try">
+      <div class="try-phone">
+        <div id="phone" aria-label="Virtual button phone. Click the keys or type on your keyboard."></div>
+      </div>
+      <div class="guide" aria-live="polite">
+        <p class="guide-step" id="guide-step">Step 1 of 4</p>
+        <h2 class="guide-title" id="guide-title">Press Call to dial</h2>
+        <p class="guide-text" id="guide-text">This sends <span translate="no">*384*55#</span> to the network, the same as dialling on a real phone.</p>
+        <div class="guide-actions" id="guide-actions"></div>
+        <form class="ask" id="ask-form" autocomplete="off" hidden>
+          <label for="ask-input">Your question</label>
+          <div class="ask-row">
+            <input id="ask-input" name="question" type="text" maxlength="160" placeholder="For example: What is osmosis?" spellcheck="true">
+            <button class="btn primary" type="submit">Send</button>
+          </div>
+          <p class="ask-samples-label" id="ask-samples-label">Or try one of these:</p>
+          <div class="ask-samples" id="ask-samples" aria-labelledby="ask-samples-label"></div>
         </form>
-        <div class="suggest" id="suggest" hidden></div>
+        <p class="guide-tip" id="guide-tip">You can also click the keys on the phone. To type letters, press a key more than once, like on a real button phone: 2 once for A, twice for B.</p>
       </div>
-      <div class="toast t1" id="sms-toast" role="status" aria-live="polite">
-        <i aria-hidden="true">&#9993;</i>
-        <div><b>SMS from USSD-AI</b><br><span id="sms-toast-text">Full answers arrive by SMS</span></div>
-      </div>
-      <div class="toast t2" aria-hidden="true"><i>&#9742;</i><span id="last-reply">CON 1. Full answer by SMS</span></div>
     </div>
   </section>
 
-  <section class="journeys wrap reveal" aria-label="Try a journey">
-    <span>Try a journey:</span>
-    <button type="button" data-journey="study">&#128218; Study &middot; English</button>
-    <button type="button" data-journey="farm">&#127793; Farming &middot; Pidgin</button>
-    <button type="button" data-journey="health">&#129658; Health &middot; Yoruba</button>
-    <button type="button" data-journey="money">&#128176; Money &middot; Hausa</button>
-    <button type="button" data-journey="sos">&#128680; Emergency</button>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="how wrap" id="how">
-    <h2 class="reveal">How it works</h2>
-    <p class="sub reveal">USSD is the 1990s GSM technology behind airtime balance codes. It works on every phone, on 2G, with no data bundle. We wired it to AI.</p>
+  <section class="how wrap" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How a session works</h2>
+    <p class="sub">USSD is the GSM technology from the 1990s behind airtime balance codes. It runs on every phone, on 2G, without a data bundle. USSD-AI puts an AI behind it.</p>
     <ol class="steps">
-      <li class="reveal"><span class="n" style="--c:#3d7bff">1</span><h3>Dial</h3><p>Dial <code>*384*55#</code> on any phone. A menu pops up.</p></li>
-      <li class="reveal"><span class="n" style="--c:#0fb36b">2</span><h3>Pick</h3><p>Press 1 to 4 for a topic, or 5 to change language.</p></li>
-      <li class="reveal"><span class="n" style="--c:#ffb000">3</span><h3>Ask</h3><p>Type your question with the keypad and press Send.</p></li>
-      <li class="reveal"><span class="n" style="--c:#ff6b57">4</span><h3>Answer</h3><p>A short answer shows on screen. Press 1 to get the full answer by SMS.</p></li>
+      <li><span class="n">1</span><h3>Dial</h3><p>Dial <span translate="no">*384*55#</span> on any phone. A menu appears.</p></li>
+      <li><span class="n">2</span><h3>Pick a topic</h3><p>Press 1 to 4 for a topic, or 5 to change the language.</p></li>
+      <li><span class="n">3</span><h3>Ask</h3><p>Type your question with the keypad and press Send.</p></li>
+      <li><span class="n">4</span><h3>Read the answer</h3><p>A short answer fits the screen. Press 1 and the full answer comes by SMS.</p></li>
     </ol>
-    <div class="flow reveal" aria-label="What happens behind the scenes">
-      <div><b>&#128241; Button phone</b><span>USSD or SMS over 2G</span></div>
-      <i aria-hidden="true">&rarr;</i>
-      <div><b>&#128225; Mobile network</b><span>MTN, Airtel, Glo and others</span></div>
-      <i aria-hidden="true">&rarr;</i>
-      <div><b>&#128279; Africa's Talking</b><span>sends the session to our server</span></div>
-      <i aria-hidden="true">&rarr;</i>
-      <div class="us"><b>*# USSD-AI</b><span>menus, safety, GSM-7 fitting</span></div>
-      <i aria-hidden="true">&rarr;</i>
-      <div><b>&#10024; Gemini</b><span>answers in your language</span></div>
-    </div>
+    <figure class="path">
+      <figcaption>What happens between the phone and the AI</figcaption>
+      <ol class="path-list">
+        <li><b>Button phone</b><span>sends what you pressed over USSD or SMS</span></li>
+        <li><b>Mobile network</b><span>MTN, Airtel, Glo and others</span></li>
+        <li><b translate="no">Africa's Talking</b><span>forwards the whole session to our server</span></li>
+        <li class="us"><b translate="no">USSD-AI</b><span>menus, safety checks, fits text to the screen</span></li>
+        <li><b translate="no">Gemini</b><span>writes the answer in your language</span></li>
+      </ol>
+    </figure>
   </section>
 
-  <!-- PHOTO BAND -->
-  <section class="band" aria-label="Farmers in Kaduna">
-    <img src="/static/media/farmer-rice-kaduna.webp" alt="A farmer packing sacks of rice in a field in Kaduna, Nigeria" loading="lazy">
+  <section class="band" aria-labelledby="band-title">
+    <video id="band-video" src="/static/media/lagos-market.mp4" muted loop playsinline preload="none" poster="/static/media/market-okra.webp" aria-hidden="true"></video>
     <div class="band-in wrap">
-      <p class="reveal">No data bundle, no smartphone, no problem. <b>If the phone can check airtime, it can ask USSD-AI.</b></p>
+      <h2 id="band-title">If a phone can check airtime, it can ask USSD-AI.</h2>
+      <p>People across Nigeria use USSD every day to buy airtime and move money, on phones that cannot open a website. The same channel can carry a question and bring back an answer.</p>
+      <button class="video-toggle" id="video-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <span>Pause video</span>
+      </button>
+    </div>
+    <p class="band-credit">Market scene in Lagos. Video from Pexels.</p>
+  </section>
+
+  <section class="topics wrap" id="topics" aria-labelledby="topics-title">
+    <h2 id="topics-title">Four topics on the main menu</h2>
+    <p class="sub">Each topic has its own instructions for the AI, written for Nigeria. Pick one and the phone above asks it for you.</p>
+    <div class="topics-grid">
+      <figure class="topic-photo">
+        <img id="topic-photo" src="/static/media/farmer-tomatoes.webp" width="1200" height="800" alt="A farmer in Kaduna holding freshly picked tomatoes" loading="lazy">
+        <figcaption id="topic-caption">Farmers ask about crop disease, planting times and safe storage.</figcaption>
+      </figure>
+      <ul class="topic-list">
+        <li data-photo="/static/media/student-hijab.webp" data-alt="A graduate holding a book and a phone" data-caption="Students revise for WAEC, NECO and JAMB without a data bundle.">
+          <h3><span class="key">1</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Study help</h3>
+          <p>Explains school topics simply, with a short example.</p>
+          <button type="button" class="ask-this" data-topic="1" data-question="What is osmosis?">Ask “What is osmosis?”</button>
+        </li>
+        <li class="lead-topic" data-photo="/static/media/farmer-tomatoes.webp" data-alt="A farmer in Kaduna holding freshly picked tomatoes" data-caption="Farmers ask about crop disease, planting times and safe storage.">
+          <h3><span class="key">2</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+            Farming</h3>
+          <p>Practical advice with inputs a farmer can buy in a local market. It never suggests the storage fumigants that poison families, and recommends drying grain and sealed PICS bags instead.</p>
+          <button type="button" class="ask-this" data-topic="2" data-question="Why are my cassava leaves yellow?">Ask “Why are my cassava leaves yellow?”</button>
+        </li>
+        <li data-photo="/static/media/woman-call.webp" data-alt="A young woman talking on a mobile phone" data-caption="Health answers are general information and always point to a clinic.">
+          <h3><span class="key">3</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+            Health</h3>
+          <p>General information only, never a diagnosis or a dose. Emergency words skip the AI and show 112.</p>
+          <button type="button" class="ask-this" data-topic="3" data-question="My child has fever. What do I do?">Ask “My child has fever. What do I do?”</button>
+        </li>
+        <li data-photo="/static/media/trader-phone.webp" data-alt="A trader checking his phone among his goods" data-caption="Traders ask about record keeping, pricing and saving.">
+          <h3><span class="key">4</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            Business &amp; money</h3>
+          <p>Record keeping, pricing and saving, with amounts in naira.</p>
+          <button type="button" class="ask-this" data-topic="4" data-question="How do I keep sales records?">Ask “How do I keep sales records?”</button>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- WHO IT HELPS -->
-  <section class="who wrap" id="who">
-    <h2 class="reveal">Who it helps</h2>
-    <p class="sub reveal">Four topics on the main menu. Each has its own AI tutor, adviser or health educator, with rules written for Nigeria.</p>
-    <div class="cards">
-      <article class="card reveal">
-        <img src="/static/media/student-hijab.webp" alt="A graduate in a hijab holding a book and a phone" loading="lazy">
-        <div><span class="tag" style="--bg:#e6f0ff;--fg:#2f63e0">1 &middot; Study help</span><p>"What is osmosis?"</p><small>Explains WAEC, NECO and JAMB topics simply, with a tiny example.</small></div>
-      </article>
-      <article class="card reveal">
-        <img src="/static/media/farmer-tomatoes.webp" alt="A farmer in Kaduna holding freshly harvested tomatoes" loading="lazy">
-        <div><span class="tag" style="--bg:#e2f8ee;--fg:#0b8a52">2 &middot; Farming</span><p>"Why are my cassava leaves yellow?"</p><small>Practical advice using inputs you can buy in a local market.</small></div>
-      </article>
-      <article class="card reveal">
-        <img src="/static/media/woman-call.webp" alt="A young woman talking on a mobile phone" loading="lazy">
-        <div><span class="tag" style="--bg:#ffe5e1;--fg:#d2412d">3 &middot; Health</span><p>"My child has fever. What do I do?"</p><small>General information only, always points to a clinic. Emergencies get 112.</small></div>
-      </article>
-      <article class="card reveal">
-        <img src="/static/media/trader-phone.webp" alt="A trader in traditional dress checking his phone among his goods" loading="lazy">
-        <div><span class="tag" style="--bg:#fff1d1;--fg:#a26f00">4 &middot; Business &amp; money</span><p>"How do I keep sales records?"</p><small>Simple record keeping, pricing and saving tips, in naira.</small></div>
-      </article>
+  <section class="languages wrap" id="languages" aria-labelledby="languages-title">
+    <div class="languages-text">
+      <h2 id="languages-title">One menu, five languages</h2>
+      <p class="sub">Press 5 on the main menu to switch. Menus change straight away, and the AI answers in the same language.</p>
+      <p class="sub">Yoruba, Hausa and Igbo are written without tone marks so that every phone can show them. One accented letter would turn a 160-character SMS into a 70-character one.</p>
+    </div>
+    <div class="lang-demo">
+      <div class="tabs" role="tablist" aria-label="Menu language">
+        <button role="tab" type="button" id="tab-1" aria-controls="lang-panel" aria-selected="true" data-key="1">English</button>
+        <button role="tab" type="button" id="tab-2" aria-controls="lang-panel" aria-selected="false" tabindex="-1" data-key="2">Pidgin</button>
+        <button role="tab" type="button" id="tab-3" aria-controls="lang-panel" aria-selected="false" tabindex="-1" data-key="3">Yoruba</button>
+        <button role="tab" type="button" id="tab-4" aria-controls="lang-panel" aria-selected="false" tabindex="-1" data-key="4">Hausa</button>
+        <button role="tab" type="button" id="tab-5" aria-controls="lang-panel" aria-selected="false" tabindex="-1" data-key="5">Igbo</button>
+      </div>
+      <div class="lang-panel" id="lang-panel" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+        <pre class="menu-screen" id="lang-screen">USSD-AI: ask anything, no data needed
+1. Study help
+2. Farming
+3. Health
+4. Business &amp; money
+5. Language</pre>
+        <button class="btn plain" type="button" id="lang-use">Use English on the phone</button>
+      </div>
     </div>
   </section>
 
-  <!-- BEHIND THE SCREEN -->
-  <section class="inside wrap" id="inside">
-    <h2 class="reveal">Behind the screen</h2>
-    <p class="sub reveal">Every key you press on the phone above sends the same request Africa's Talking sends from a real network. This is the live exchange.</p>
-    <div class="inspector reveal">
+  <section class="inside wrap" id="inside" aria-labelledby="inside-title">
+    <h2 id="inside-title">Behind the screen</h2>
+    <p class="sub">Every key you press on the phone above sends the same request Africa's Talking sends from a real network. This is the live exchange.</p>
+    <div class="inspector">
       <div class="panel">
         <h3>Request from the network</h3>
-        <pre id="req">Dial *384*55# on the phone above to start a session.</pre>
+        <pre id="req">Dial on the phone above to start a session.</pre>
       </div>
       <div class="panel">
         <h3>Our reply</h3>
-        <pre id="res">&mdash;</pre>
+        <pre id="res">Nothing yet.</pre>
         <div class="meter" aria-hidden="true"><i id="meter"></i></div>
         <p class="meta" id="meta">Each screen must fit 182 characters and reach the phone within 10 seconds.</p>
       </div>
       <div class="panel sms-panel">
         <h3>SMS sent to the phone</h3>
-        <div id="sms-parts"><p class="empty">On an answer screen, press 1 to get the full answer by SMS. It arrives here, split into SMS parts the way the network does it.</p></div>
+        <div id="sms-parts"><p class="empty">On an answer screen, press 1. The full answer appears here, split into SMS parts the way the network sends it.</p></div>
       </div>
     </div>
-    <ul class="rules reveal">
-      <li><b>GSM-7 only.</b> Yoruba, Hausa and Igbo are written without tone marks, so every phone shows them and an SMS keeps its 160 characters.</li>
-      <li><b>No Markdown, ever.</b> AI formatting is stripped before it reaches a screen.</li>
-      <li><b>Never a dead session.</b> If the AI is slow we reply in time with "Try again".</li>
-      <li><b>Emergencies skip the AI.</b> Words like "not breathing" or "snake bite" in any of the five languages show 112 straight away.</li>
+    <ul class="rules">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p><b>Plain GSM characters only.</b> Every phone can show them, and each SMS keeps its full 160 characters.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p><b>No formatting symbols.</b> Stars, hashes and bullet points from the AI are removed before they reach a screen.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p><b>Never a dead session.</b> If the AI is slow, the phone gets a “Try again” screen in time.</p></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p><b>Emergencies skip the AI.</b> Words like “not breathing” or “snake bite”, in all five languages, show 112 straight away.</p></li>
     </ul>
   </section>
 
-  <!-- BUILT WITH KIRO -->
-  <section class="kiro" id="kiro">
-    <video src="/static/media/lagos-market.mp4" autoplay muted loop playsinline preload="none" poster="/static/media/market-okra.webp" aria-hidden="true"></video>
-    <div class="wrap kiro-in">
-      <h2 class="reveal">Built with Kiro</h2>
-      <p class="sub reveal">For judges: the whole build was spec-driven in Kiro. Everything below is in the public repo's <code>.kiro/</code> folder.</p>
-      <div class="kcards">
-        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/steering" target="_blank" rel="noopener"><b>Steering</b><span>Product, tech, structure and hard feature-phone limits that Kiro reads on every prompt.</span><em>4 docs</em></a>
-        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/specs/ussd-ai-core" target="_blank" rel="noopener"><b>Spec</b><span>Requirements in EARS form, a design with the USSD state machine, and a ticked task list.</span><em>8 requirements</em></a>
-        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/hooks" target="_blank" rel="noopener"><b>Hooks</b><span>Tests on every save, a screen audit when menus change, and a guard that keeps five languages in step.</span><em>3 hooks</em></a>
-        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/blob/main/mcp/ussd_sim_server.py" target="_blank" rel="noopener"><b>Our own MCP server</b><span>Lets Kiro dial the app like a button phone and audit every journey in every language.</span><em>4 tools</em></a>
-        <a class="kcard reveal" href="https://github.com/emmanuelakbi/ussd-ai/tree/main/tests" target="_blank" rel="noopener"><b>Property-based tests</b><span>Hypothesis throws hundreds of random sessions and messy AI replies at the menus on every run. It caught two real bugs on day one.</span><em>59 tests</em></a>
-      </div>
+  <section class="judges" id="judges" aria-labelledby="judges-title">
+    <div class="wrap">
+      <h2 id="judges-title">How it was built with Kiro</h2>
+      <p class="sub">USSD-AI is an entry for Kiroween 2026 in the Resurrection category. It was built spec-first in Kiro, and everything listed here is in the public repository.</p>
+      <dl class="kiro-list">
+        <div><dt>Steering</dt><dd>Five files Kiro reads on every prompt: the product, the stack, the folder layout, the hard limits of a feature phone, and the design rules for this page.</dd><dd class="link"><a href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/steering" target="_blank" rel="noopener">.kiro/steering</a></dd></div>
+        <div><dt>Spec</dt><dd>Eight requirements in EARS form, a design with the full USSD state machine, and the task list Kiro worked through.</dd><dd class="link"><a href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/specs/ussd-ai-core" target="_blank" rel="noopener">.kiro/specs</a></dd></div>
+        <div><dt>Hooks</dt><dd>Tests on every save, a screen audit when the menus change, a check that keeps the five languages in step, and a design check for this page.</dd><dd class="link"><a href="https://github.com/emmanuelakbi/ussd-ai/tree/main/.kiro/hooks" target="_blank" rel="noopener">.kiro/hooks</a></dd></div>
+        <div><dt>Our own MCP server</dt><dd>Lets Kiro dial the app like a button phone and audit every journey in every language, locally or on this live site.</dd><dd class="link"><a href="https://github.com/emmanuelakbi/ussd-ai/blob/main/mcp/ussd_sim_server.py" target="_blank" rel="noopener">mcp/ussd_sim_server.py</a></dd></div>
+        <div><dt>Property-based tests</dt><dd>Hypothesis sends hundreds of random sessions and messy AI replies through the menus on every run. On the first day it caught two real bugs.</dd><dd class="link"><a href="https://github.com/emmanuelakbi/ussd-ai/tree/main/tests" target="_blank" rel="noopener">tests</a></dd></div>
+        <div><dt>Project skill</dt><dd>Design rules for this page, put together from three public design skills, with an automatic check for generated-looking UI.</dd><dd class="link"><a href="https://github.com/emmanuelakbi/ussd-ai/blob/main/.kiro/skills/ussd-ai-ui/SKILL.md" target="_blank" rel="noopener">.kiro/skills</a></dd></div>
+      </dl>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="logo"><i>*#</i>USSD-AI</div>
-    <p>Kiroween 2026 &middot; Resurrection category &middot; MIT licence &middot; <a href="https://github.com/emmanuelakbi/ussd-ai" target="_blank" rel="noopener">GitHub</a> &middot; <a href="/api/docs">API</a></p>
-    <p class="small">Answers are AI-generated general information, not medical, legal or financial advice. In an emergency call 112. Photos and video: Pexels (people shown are not USSD-AI users). The browser phone uses test numbers and never sends real SMS.</p>
+    <p class="foot-main"><b translate="no">USSD-AI</b> was built by Emmanuel Akinfulubi for Kiroween 2026. MIT licence. <a href="https://github.com/emmanuelakbi/ussd-ai" target="_blank" rel="noopener">Source code</a>, <a href="/api/docs">API</a>.</p>
+    <p class="small">Answers are written by AI and are general information, not medical, legal or financial advice. In an emergency, call 112. Photos and video are from Pexels; the people shown are not USSD-AI users. The phone on this page uses test numbers and never sends a real SMS.</p>
   </div>
 </footer>
 

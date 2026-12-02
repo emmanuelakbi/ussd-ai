@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check the website for AI-design tells",
+      "description": "Runs the Impeccable design checker on static/ whenever the page, its styles or the virtual phone change. It flags gradients, low contrast, tiny text, emoji icons and other generated-UI habits, and the findings go back to the agent. See .kiro/skills/ussd-ai-ui/SKILL.md.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)static/.*\\.(html|css|js)$",
+      "action": {
+        "type": "command",
+        "command": "npx -y impeccable detect static --no-advisory"
+      },
+      "timeout": 120
+    }
+  ]
+}

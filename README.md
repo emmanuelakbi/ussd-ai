@@ -57,9 +57,10 @@ Property-based tests (Hypothesis) generate hundreds of random sessions and messy
 
 Everything is in [`.kiro/`](.kiro):
 
-- **Steering** (`.kiro/steering/`): product, tech stack, structure and `ussd-rules.md`, the hard feature-phone limits Kiro reads on every prompt.
+- **Steering** (`.kiro/steering/`): product, tech stack, structure, `ussd-rules.md` (the hard feature-phone limits Kiro reads on every prompt) and `design.md` (loaded only for the website files).
 - **Spec** (`.kiro/specs/ussd-ai-core/`): 8 requirements in EARS form, a design with the full USSD state machine table, and the task list we ticked off.
-- **Hooks** (`.kiro/hooks/`): run the tests on every save in `app/` or `tests/`; run the screen audit when menus or the state machine change; ask the agent to keep all five languages in step when `app/menus.py` changes.
+- **Hooks** (`.kiro/hooks/`): run the tests on every save in `app/` or `tests/`; run the screen audit when menus or the state machine change; ask the agent to keep all five languages in step when `app/menus.py` changes; run the Impeccable design checker when the website changes.
+- **Skill** (`.kiro/skills/ussd-ai-ui/`): the design rules for the website, put together from Anthropic's frontend-design skill, Impeccable and Vercel's Web Interface Guidelines. A steering file loads it whenever files in `static/` change.
 - **MCP** (`mcp/ussd_sim_server.py`, registered in `.kiro/settings/mcp.json`): our own MCP server that lets Kiro dial the app like a button phone (`dial`), text it (`send_sms`), and audit every fixed screen (`audit_screens`) and every standard journey in all five languages (`audit_flows`), locally or against the live site.
 
 The full write-up is in [`docs/KIRO-USAGE.md`](docs/KIRO-USAGE.md) once published. Research notes and every checked fact are in [`docs/RESEARCH-LOG.md`](docs/RESEARCH-LOG.md).

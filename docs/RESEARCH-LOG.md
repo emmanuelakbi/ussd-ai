@@ -91,6 +91,22 @@ Source: https://vercel.com/docs/frameworks/backend/fastapi
 - Browser checks need Chrome in front: when the Chrome window was hidden behind other windows, the page's timers paused and the demo journey froze half-way. Real visitors have the tab in front, so this only affects automated checks.
 - Rate limiting is per server instance. On Vercel each instance has its own count, so the limit is looser than 60 AI answers per 10 minutes per visitor. Free-tier Gemini quota numbers are not public; watch AI Studio > Usage during judging.
 
+## R12. Design skills and the redesign (checked 2026-12-02)
+
+Owner's brief: intuitive, easy to pick up, must not look "vibe coded".
+
+Sources read:
+- Anthropic `frontend-design` skill (https://github.com/anthropics/skills/tree/main/skills/frontend-design): ground the design in the subject, spend boldness in one place, and avoid the common generated looks (accent word in the headline, all-caps eyebrows, equal card grids, scroll-reveal on every section).
+- Impeccable by Paul Bakaus (https://github.com/pbakaus/impeccable), about 85,500 GitHub stars in Oct 2026. Subframe tested four design skills on one page and only Impeccable changed the design itself (https://www.subframe.com/tips/best-claude-code-skills-for-ui-design, 24 Oct 2026). Its free `npx impeccable detect` checker needs no API key.
+- Vercel Web Interface Guidelines (https://vercel.com/design/guidelines): focus rings, 44px touch targets, labelled inputs, reduced motion, pause control for autoplay video.
+- Merged list of generated-UI tells: https://github.com/nattergabriel/frontend-craft/blob/main/skills/frontend-craft/references/slop-tells.md
+
+What we did:
+- Wrote a project skill, `.kiro/skills/ussd-ai-ui/SKILL.md`, from those sources (rephrased), a design steering file that loads for `static/**`, and a `design-lint` hook that runs `npx impeccable detect static` on save.
+- **Impeccable found 23 problems on the old page** (low contrast on green buttons and coloured chips, 9px key letters, an eyebrow chip above the headline, Inter as the main font, a card inside a card, a striped gradient on the phone screen). **The new page has 1**: the phone sitting on its tinted panel, kept on purpose because the phone is a separate object.
+- New page: flat colours, no gradients or emoji, Archivo headings, Atkinson Hyperlegible Next body text, a step-by-step guide beside the phone that always says what to press next and offers the menu options as buttons, letter typing on the keys like a real phone (press 2 twice for B, # for abc/123), a language switcher that shows the real menus, and a pause button on the video.
+- Checked with no sideways scrolling at 280, 320, 360, 390, 430, 768, 1024, 1280 and 1920 px.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/
