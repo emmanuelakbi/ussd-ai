@@ -60,7 +60,12 @@ def language_rule(lang: str, chosen: bool) -> str:
             "question itself is in that language. Write Yoruba, Hausa and Igbo without tone marks or special letters."
         )
     name = LANG_NAMES.get(lang, "English")
-    rule = f"Reply in {name}."
+    rule = f"Reply in {name}, even if the question is written in English."
+    if lang == "pcm":
+        rule += (
+            " Write real Naija Pidgin the way people speak it in Nigeria (for example: 'Na wetin dey cause am be say...',"
+            " 'make you', 'no dey', 'e go'), not standard English."
+        )
     if lang in ("yo", "ha", "ig"):
         rule += " Write it without tone marks or special letters, using only plain English letters."
     return rule
