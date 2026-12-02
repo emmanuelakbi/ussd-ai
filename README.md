@@ -63,7 +63,7 @@ Everything is in [`.kiro/`](.kiro):
 - **Skill** (`.kiro/skills/ussd-ai-ui/`): the design rules for the website, put together from Anthropic's frontend-design skill, Impeccable and Vercel's Web Interface Guidelines. A steering file loads it whenever files in `static/` change.
 - **MCP** (`mcp/ussd_sim_server.py`, registered in `.kiro/settings/mcp.json`): our own MCP server that lets Kiro dial the app like a button phone (`dial`), text it (`send_sms`), and audit every fixed screen (`audit_screens`) and every standard journey in all five languages (`audit_flows`), locally or against the live site.
 
-The full write-up is in [`docs/KIRO-USAGE.md`](docs/KIRO-USAGE.md) once published. Research notes and every checked fact are in [`docs/RESEARCH-LOG.md`](docs/RESEARCH-LOG.md).
+The full write-up is in [`docs/KIRO-USAGE.md`](docs/KIRO-USAGE.md). Research notes and every checked fact are in [`docs/RESEARCH-LOG.md`](docs/RESEARCH-LOG.md).
 
 ## Project layout
 

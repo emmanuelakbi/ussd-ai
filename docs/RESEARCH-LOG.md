@@ -107,6 +107,12 @@ What we did:
 - New page: flat colours, no gradients or emoji, Archivo headings, Atkinson Hyperlegible Next body text, a step-by-step guide beside the phone that always says what to press next and offers the menu options as buttons, letter typing on the keys like a real phone (press 2 twice for B, # for abc/123), a language switcher that shows the real menus, and a pause button on the video.
 - Checked with no sideways scrolling at 280, 320, 360, 390, 430, 768, 1024, 1280 and 1920 px.
 
+## R13. Free Kiro credits after the deadline (checked 2026-12-02, 22:15 WAT)
+
+- Devpost's registration email (2 Dec, 21:58 WAT) is the standard welcome. It still says "request 4,000 free Kiro credits by December 1 at 12:00 PM PT", which had already passed.
+- The credits page (https://kiroween.devpost.com/details/credit-info) still lists 1 Dec, 12:00 PM PT as the last day to request, and only requests sent before the cutoff are still reviewed. The Updates page has no extension.
+- Conclusion: no free credits for us. Even a late request would need a 48-business-hour review and an ID check before the 4 Dec redemption deadline.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/
