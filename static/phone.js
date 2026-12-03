@@ -46,7 +46,7 @@
   };
 
   function mountPhone(root, opts) {
-    opts = Object.assign({ mode: "api", endpoint: "/api/sim/ussd", carrier: "MTN NG", onExchange() {}, onSms() {}, onState: null }, opts || {});
+    opts = Object.assign({ mode: "api", endpoint: "/api/sim/ussd", carrier: "MTN", onExchange() {}, onSms() {}, onState: null }, opts || {});
     const sessionId = "sim-" + Math.random().toString(36).slice(2, 10);
     const phoneNumber = "+234000" + String(Math.floor(1e6 + Math.random() * 8e6));
     const state = { mode: "idle", input: "", chain: [], screen: "", kind: "", inbox: [], unread: 0, busy: false, textMode: "123", pending: null, last: null };

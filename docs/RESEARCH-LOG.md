@@ -128,6 +128,13 @@ Sources: https://help.africastalking.com/en/articles/2298228-how-do-i-get-a-ussd
 - **Dedicated code (own short code):** NGN 11,500 to the NCC, about NGN 200,000 + VAT to Africa's Talking for acquisition and integration, NGN 500,000 + VAT for the MTN connection, NGN 70,000 + VAT a month, minimum session purchases, plus the NCC's own licence and renewal fees.
 - **What it means for us:** not needed for Kiroween, because judges use the website. A real code costs about NGN 158,000 to start (one month plus the deposit) and needs a registered company. It belongs in a pilot after the hackathon. SMS costs per message were not checked.
 
+## R15. Decision: Africa, not only Nigeria (2026-12-03)
+
+- The owner asked to present USSD-AI as a product for Africa, not Nigeria. Site copy, Devpost text, the video script, steering and the spec now say Africa.
+- The AI prompts no longer assume Nigeria. On a real network the caller's country comes from the phone number's calling code (`app/prompts.py`, `country_from_phone`), so currency, seasons and services fit that country. Browser test numbers carry no country, so answers stay Africa-wide.
+- The five starting languages stay: English plus four West African languages. More African languages (for example Swahili) are a next step.
+- Kept on purpose: the Devpost "Country of Residence" stays Nigeria because it is a legal eligibility fact. The research entries above stay as written because they record Nigerian prices and rules that were checked.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/

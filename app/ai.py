@@ -59,10 +59,11 @@ class AIClient:
         lang: str,
         lang_chosen: bool,
         questions: tuple[str, ...],
+        country: str | None = None,
     ) -> Answer:
         start = time.perf_counter()
         questions = tuple(q[:200] for q in questions[-4:])
-        key = (kind, topic, lang, lang_chosen, questions, self.model)
+        key = (kind, topic, lang, lang_chosen, country, questions, self.model)
         hit = self._cache_get(key)
         if hit is not None:
             return Answer(hit, "cache", _ms(start))
@@ -70,7 +71,7 @@ class AIClient:
             return Answer(_demo_answer(kind, questions[-1]), "demo", _ms(start))
         try:
             text = await asyncio.wait_for(
-                self._call_gemini(system_prompt(kind, topic, lang, lang_chosen), user_prompt(questions), kind),
+                self._call_gemini(system_prompt(kind, topic, lang, lang_chosen, country), user_prompt(questions), kind),
                 timeout=self.timeout,
             )
         except (asyncio.TimeoutError, httpx.HTTPError, KeyError, IndexError, ValueError) as exc:

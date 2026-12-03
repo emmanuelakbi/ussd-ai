@@ -15,4 +15,4 @@ All photos and video are from Pexels (https://www.pexels.com/license/): free to 
 | man-abuja-call | Close-up of a man talking on a smartphone outside in Abuja, Nigeria. | https://images.pexels.com/photos/37529290/pexels-photo-37529290/free-photo-of-man-making-a-call-on-smartphone-outdoors.jpeg |
 | nokia-3310 | Retro Nokia 3310 cell phone shown in a classic front view, capturing its vintage charm. | https://images.pexels.com/photos/19335258/pexels-photo-19335258/free-photo-of-a-nokia-3310-cellular-phone.jpeg |
 | old-phones | An assortment of retro mobile phones displayed on a rustic wooden surface, showcasing nost | https://images.pexels.com/photos/16388464/pexels-photo-16388464/free-photo-of-stack-of-obsolete-phones.jpeg |
-| lagos-market | Lagos market women trading (video) | https://www.pexels.com/video/lagos-market-women-trading-27165007/ |
+| market | Lagos market women trading (video) | https://www.pexels.com/video/lagos-market-women-trading-27165007/ |

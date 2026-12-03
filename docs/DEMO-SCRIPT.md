@@ -11,7 +11,7 @@ Say the lines in quotes as written. "Screen" is what the video shows. "Text" is 
 ## Scene 2. The problem (0:08 to 0:28)
 **Screen:** the top of ussd-ai-ng.vercel.app, then slowly scroll to the farmer photo.
 
-"In Nigeria, everybody knows how to dial a USSD code. It's how we buy airtime and send money. But AI tools need a smartphone and data. A student revising for WAEC, a farmer in Kaduna, a trader in the market: many of them can't use them. USSD is phone technology from the nineties. For Kiroween's Resurrection category, I brought it back with AI. This is USSD-AI."
+"Across Africa, almost everyone knows how to dial a USSD code. It's how we buy airtime and send money. But AI tools need a smartphone and data. A student revising for exams, a farmer, a trader in the market: many of them can't use them. USSD is phone technology from the nineties. For Kiroween's Resurrection category, I brought it back with AI. This is USSD-AI."
 
 ## Scene 3. The demo (0:28 to 1:25)
 **Screen:** screen recording of the website. Do each action as you say the line.
@@ -29,7 +29,7 @@ Say the lines in quotes as written. "Screen" is what the video shows. "Text" is 
 6. Scroll down to **Behind the screen**.
    "Down here you can see exactly what a real network sends us, and our reply, inside the 182-character limit."
 7. Scroll back up and click **An emergency**.
-   "And if someone types 'my father is not breathing', it doesn't ask the AI at all. It shows 112, Nigeria's emergency number, straight away."
+   "And if someone types 'my father is not breathing', it doesn't ask the AI at all. It shows the emergency number, 112, straight away."
 
 **Text (during step 4):** Answer in about 1 second
 
@@ -53,7 +53,7 @@ Say the lines in quotes as written. "Screen" is what the video shows. "Text" is 
 **Screen:** back to you with the phone, or the top of the website.
 **Text:** ussd-ai-ng.vercel.app
 
-"Next, I want to put this on a real short code with a Nigerian network, starting with one school and one farming cooperative. You can try it now at ussd-ai-ng.vercel.app. No SIM needed. Thank you."
+"Next, I want to put this on a real short code with African networks, starting with one school and one farming cooperative, and add more African languages. You can try it now at ussd-ai-ng.vercel.app. No SIM needed. Thank you."
 
 ## Before you record
 - Browser: hide the bookmarks bar, close other tabs, turn on Do Not Disturb, and zoom the page to 125% so the phone is easy to read.
@@ -67,7 +67,7 @@ Say the lines in quotes as written. "Screen" is what the video shows. "Text" is 
 - **Visibility:** Public (not Unlisted).
 - **Title:** USSD-AI: ask AI from any button phone, no data (Kiroween 2026)
 - **Description:**
-  USSD-AI lets anyone with a basic button phone ask an AI for help. Dial *384*55#, pick a topic, type a question, and read the answer on screen, with the full answer by SMS. No data, no app. English, Nigerian Pidgin, Yoruba, Hausa and Igbo.
+  USSD-AI lets anyone with a basic button phone ask an AI for help. Dial *384*55#, pick a topic, type a question, and read the answer on screen, with the full answer by SMS. No data, no app. English, Pidgin, Yoruba, Hausa and Igbo.
   Built with Kiro for Kiroween 2026, Resurrection category.
   Try it: https://ussd-ai-ng.vercel.app
   Code: https://github.com/emmanuelakbi/ussd-ai

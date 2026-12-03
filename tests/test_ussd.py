@@ -145,3 +145,10 @@ def test_any_chain_gives_a_valid_screen(tokens, ai_text):
 def test_ai_failure_never_crashes(tokens):
     reply = run("*".join(tokens), ai=FakeAI(fail=True))
     assert reply.text.startswith(("CON ", "END "))
+
+
+def test_real_number_passes_country_but_test_number_does_not():
+    ai = FakeAI()
+    run("1*q", ai=ai, phone="+254712345678")
+    run("1*q", ai=ai, phone="+2340001234567")
+    assert ai.countries == ["Kenya", None]

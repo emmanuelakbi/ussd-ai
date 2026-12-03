@@ -13,7 +13,8 @@ from typing import Literal, Protocol
 from app import gsm
 from app.ai import AIUnavailable, Answer
 from app.menus import LANG_KEYS, LANGUAGE_MENU, MENUS, TOPIC_KEYS
-from app.prompts import Kind
+from app.prompts import Kind, country_from_phone
+from app.telco import is_sim_number
 from app.safety import is_emergency
 
 Screen = Literal["MAIN", "LANG", "ASK", "ANSWER", "SMS_SENT", "EXIT"]
@@ -27,7 +28,13 @@ SmsSender = Callable[[str, str], Awaitable[bool]]
 
 class AnswerSource(Protocol):
     async def answer(
-        self, kind: Kind, topic: str | None, lang: str, lang_chosen: bool, questions: tuple[str, ...]
+        self,
+        kind: Kind,
+        topic: str | None,
+        lang: str,
+        lang_chosen: bool,
+        questions: tuple[str, ...],
+        country: str | None = None,
     ) -> Answer: ...
 
 
@@ -129,12 +136,14 @@ async def _render(state: State, ai: AnswerSource, send_sms: SmsSender, phone: st
         return Reply("END", m.exit)
 
     question = state.questions[-1] if state.questions else ""
+    # Test numbers from the browser phone carry no real country.
+    country = None if is_sim_number(phone) else country_from_phone(phone)
     if is_emergency(question):
         return Reply("END", m.emergency, "safety")
 
     if state.screen == "ANSWER":
         try:
-            answer = await ai.answer("short", state.topic, state.lang, state.lang_chosen, state.questions)
+            answer = await ai.answer("short", state.topic, state.lang, state.lang_chosen, state.questions, country)
         except AIUnavailable:
             return Reply("CON", m.slow, "error")
         head = _with_note(note, "")
@@ -144,7 +153,7 @@ async def _render(state: State, ai: AnswerSource, send_sms: SmsSender, phone: st
 
     # SMS_SENT
     try:
-        answer = await ai.answer("long", state.topic, state.lang, state.lang_chosen, state.questions)
+        answer = await ai.answer("long", state.topic, state.lang, state.lang_chosen, state.questions, country)
     except AIUnavailable:
         return Reply("END", m.sms_failed, "error")
     message = gsm.clean_ai_text(answer.text, gsm.SMS_MAX)

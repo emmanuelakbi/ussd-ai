@@ -1,7 +1,7 @@
 # Requirements: USSD-AI core
 
 ## Introduction
-USSD-AI brings AI answers to basic button phones over USSD and SMS, two GSM technologies from the 1990s. It targets students, farmers, health seekers and traders in Nigeria who have no data or no smartphone. It also ships a web demo with a virtual feature phone so anyone can try it in a browser.
+USSD-AI brings AI answers to basic button phones over USSD and SMS, two GSM technologies from the 1990s. It targets students, farmers, health seekers and traders across Africa who have no data or no smartphone. It also ships a web demo with a virtual feature phone so anyone can try it in a browser.
 
 ## Glossary
 - **AT**: Africa's Talking, the telecom gateway that forwards USSD and SMS to our server.
@@ -59,11 +59,11 @@ USSD-AI brings AI answers to basic button phones over USSD and SMS, two GSM tech
 **User story:** As someone in an emergency, I want to be told to get help immediately instead of reading AI advice.
 
 #### Acceptance criteria
-1. WHEN a question contains an emergency word or phrase (in any of the five languages) THE SYSTEM SHALL answer with Nigeria's emergency number 112 and advice to go to the nearest hospital, without calling the AI.
+1. WHEN a question contains an emergency word or phrase (in any of the five languages) THE SYSTEM SHALL answer with the emergency number 112 and advice to go to the nearest hospital, without calling the AI.
 2. WHEN the topic is Health THE SYSTEM SHALL tell the AI to give general information only and to advise seeing a health worker.
 
 ## Requirement 7: Web demo for judges
-**User story:** As a hackathon judge with no Nigerian SIM, I want to try the whole flow in my browser.
+**User story:** As a hackathon judge with no African SIM, I want to try the whole flow in my browser.
 
 #### Acceptance criteria
 1. WHEN someone opens `/` THE SYSTEM SHALL serve a landing page with a working virtual feature phone.

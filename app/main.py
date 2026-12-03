@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from app import gsm
 from app.ai import AIClient, AIUnavailable
 from app.menus import MENUS
+from app.prompts import country_from_phone
 from app.safety import is_emergency
 from app.telco import ATSender, Outbox, SIM_PREFIX, is_sim_number, mask, no_sender
 from app.ussd import render, resolve
@@ -88,7 +89,7 @@ async def ussd_webhook(
     return reply.text
 
 
-async def sms_answer(text: str) -> tuple[str, str]:
+async def sms_answer(text: str, phone: str = "") -> tuple[str, str]:
     """Answer an incoming SMS. Returns (message, source)."""
     question = text.strip()
     if not question or question.upper() in {"HELP", "MENU", "START"}:
@@ -100,7 +101,8 @@ async def sms_answer(text: str) -> tuple[str, str]:
     if is_emergency(question):
         return MENUS["en"].emergency, "safety"
     try:
-        answer = await app.state.ai.answer("long", None, "en", False, (question,))
+        country = None if is_sim_number(phone) else country_from_phone(phone)
+        answer = await app.state.ai.answer("long", None, "en", False, (question,), country)
     except AIUnavailable:
         return "Sorry, the network is slow. Please send your question again in a minute.", "error"
     return gsm.clean_ai_text(answer.text, gsm.SMS_MAX), answer.source
@@ -112,7 +114,7 @@ async def sms_webhook(
     to: str = Form(""),
     text: str = Form(""),
 ) -> str:
-    message, source = await sms_answer(text)
+    message, source = await sms_answer(text, from_)
     sender = sms_sender_for(from_) or no_sender
     sent = await sender(from_, message)
     log.info("sms from=%s source=%s sent=%s", mask(from_), source, sent)

@@ -25,12 +25,13 @@ async def test_calls_gemini_with_prompt_and_key():
         return httpx.Response(200, json=gemini_reply("Plants need nitrogen."))
 
     ai = client_with(handler)
-    ans = await ai.answer("short", "2", "pcm", True, ("Why my maize yellow",))
+    ans = await ai.answer("short", "2", "pcm", True, ("Why my maize yellow",), "Ghana")
     assert ans.text == "Plants need nitrogen." and ans.source == "gemini"
     assert "gemini-3.5-flash-lite:generateContent" in seen["url"]
     assert seen["key"] == "test-key"
     system = seen["body"]["systemInstruction"]["parts"][0]["text"]
-    assert "Nigerian Pidgin" in system and "100 characters" in system and "farmers" in system
+    assert "Pidgin" in system and "100 characters" in system and "farmers" in system
+    assert "The user is in Ghana" in system
 
 
 async def test_second_identical_question_comes_from_cache():
@@ -85,3 +86,18 @@ def test_farming_prompt_rules_out_deadly_fumigants():
 async def test_demo_mode_without_key():
     ans = await AIClient(api_key=None).answer("short", "1", "en", False, ("What is osmosis",))
     assert ans.source == "demo" and "What is osmosis" in ans.text
+
+
+def test_country_from_phone():
+    from app.prompts import country_from_phone
+
+    assert country_from_phone("+2348031234567") == "Nigeria"
+    assert country_from_phone("+254712345678") == "Kenya"
+    assert country_from_phone("+27821234567") == "South Africa"
+    assert country_from_phone("+15551234567") is None
+
+
+def test_unknown_country_gets_africa_wide_advice():
+    from app.prompts import system_prompt
+
+    assert "across Africa" in system_prompt("short", "4", "en", False, None)

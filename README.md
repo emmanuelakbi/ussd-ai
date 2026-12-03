@@ -11,10 +11,10 @@ USSD-AI lets anyone with a basic button phone ask an AI for help, with no data, 
 
 | | |
 |---|---|
-| Topics | 1 Study help (WAEC, NECO, JAMB), 2 Farming, 3 Health, 4 Business & money |
-| Languages | English, Nigerian Pidgin, Yoruba, Hausa, Igbo |
+| Topics | 1 Study help, 2 Farming, 3 Health, 4 Business & money. On a real network, answers fit the caller's country, taken from their phone number. |
+| Languages | English plus four West African languages to start: Pidgin, Yoruba, Hausa, Igbo |
 | Doors | USSD (`POST /ussd`), SMS (`POST /sms`), browser phone (`/` and `/api/sim/*`) |
-| Safety | Emergency words in all five languages show Nigeria's 112 number and skip the AI. Health answers are general information and always point to a clinic. |
+| Safety | Emergency words in all five languages show the 112 emergency number and skip the AI. Health answers are general information and always point to a clinic. |
 | Phone limits | Every screen is at most 182 GSM-7 characters, every SMS answer at most 3 parts, and every reply arrives within Africa's Talking's 10-second limit. |
 
 ```

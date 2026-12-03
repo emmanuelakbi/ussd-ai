@@ -1,4 +1,4 @@
-"""Emergency check. Emergency questions get Nigeria's 112 number, never AI advice (Requirement 6)."""
+"""Emergency check. Emergency questions get the 112 emergency number, never AI advice (Requirement 6)."""
 
 from __future__ import annotations
 

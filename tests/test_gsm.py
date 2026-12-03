@@ -18,7 +18,7 @@ def test_to_gsm7_keeps_plain_ascii(text):
     assert gsm.to_gsm7(text) == text.replace("`", "")
 
 
-def test_to_gsm7_folds_nigerian_letters():
+def test_to_gsm7_folds_west_african_letters():
     assert gsm.to_gsm7("Ẹ kú àárọ̀, ṣé dáadáa ni?") == "E ku aaro, se daadaa ni?"
     assert gsm.to_gsm7("ɗan ƙasa ƴaƴa") == "dan kasa yaya"
     assert gsm.to_gsm7("Ọ dị mma") == "O di mma"

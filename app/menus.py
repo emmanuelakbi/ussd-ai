@@ -1,4 +1,4 @@
-"""Every fixed screen in English, Nigerian Pidgin, Yoruba, Hausa and Igbo.
+"""Every fixed screen in English, Pidgin, Yoruba, Hausa and Igbo.
 
 Yoruba, Hausa and Igbo are written without tone marks or special letters so they stay
 GSM-7 (Requirement 2.4). Translations need a native-speaker check: see docs/TRANSLATIONS.md.

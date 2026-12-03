@@ -14,7 +14,7 @@
 
   const SAMPLES = {
     1: ["What is osmosis?", "Explain photosynthesis simply", "How do I solve 2x + 5 = 11?"],
-    2: ["Why are my cassava leaves yellow?", "When should I plant maize in Kaduna?", "How do I store beans safely?"],
+    2: ["Why are my cassava leaves yellow?", "When should I plant maize?", "How do I store beans safely?"],
     3: ["My child has fever. What do I do?", "How do I prevent malaria?", "Is ORS good for diarrhoea?"],
     4: ["How do I keep sales records?", "How do I price my goods?", "How can I save money every day?"],
   };
@@ -139,7 +139,7 @@
           step: "",
           alarm: true,
           title: "Emergency words skip the AI.",
-          text: "When a question says something like “not breathing” or “snake bite”, in any of the five languages, the phone shows Nigeria's emergency number, 112, straight away.",
+          text: "When a question says something like “not breathing” or “snake bite”, in any of the five languages, the phone shows the emergency number 112 and tells the person to go to the nearest hospital, straight away.",
           actions: [optButton("", "Dial again", () => phone.dial(), true)],
           tip: false,
         });

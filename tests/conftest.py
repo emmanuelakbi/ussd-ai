@@ -18,9 +18,11 @@ class FakeAI:
         self.text, self.fail = text, fail
         self.calls: list[tuple] = []
         self.mode, self.model = "fake", "fake-model"
+        self.countries: list = []
 
-    async def answer(self, kind, topic, lang, lang_chosen, questions):
+    async def answer(self, kind, topic, lang, lang_chosen, questions, country=None):
         self.calls.append((kind, topic, lang, lang_chosen, questions))
+        self.countries.append(country)
         if self.fail:
             raise AIUnavailable("down")
         return Answer(self.text, "gemini", 5)
