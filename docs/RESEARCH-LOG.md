@@ -141,6 +141,12 @@ Sources: https://help.africastalking.com/en/articles/2298228-how-do-i-get-a-ussd
 - `*384*` is Africa's Talking's shared code; the channel (24) is what we request. On the live network a channel depends on availability (see R14).
 - The video script (`docs/DEMO-SCRIPT.md`) is kept out of the public repo at the owner's request (git-ignored).
 
+## R17. Africa's Talking sandbox account (checked 2026-12-03)
+
+- Account created and email verified. A sandbox API key works: a sandbox SMS to a Nigerian-format number was accepted (status 101, play-money cost NGN 2.20). Made-up numbers such as +2348000000024 are rejected with 404 UnsupportedNumberType.
+- **Creating a USSD channel is still blocked.** The dashboard keeps showing "Your account is not fully active yet; Interact with our APIs to activate it", and the Create Channel form sends no request at all (the form is valid). The help page (https://help.africastalking.com/en/articles/11401519-how-do-i-verify-my-account) says an app you own must interact with the API, for example a top-up, airtime or an SMS with a Sender ID. A sandbox SMS did not activate it within a few minutes, so it probably needs a live-app interaction (costs money) or more time.
+- The sandbox key (`AT_USERNAME=sandbox`, `AT_API_KEY`) is in `.env` (git-ignored) and in Vercel Production as a secret, so SMS answers to real-format numbers go to the sandbox, never to real phones.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/
