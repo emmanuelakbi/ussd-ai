@@ -18,7 +18,7 @@ USSD-AI lets anyone with a basic button phone ask an AI for help, with no data, 
 | Phone limits | Every screen is at most 182 GSM-7 characters, every SMS answer at most 3 parts, and every reply arrives within Africa's Talking's 10-second limit. |
 
 ```
-Button phone --USSD/SMS--> Mobile network --> Africa's Talking --> USSD-AI (FastAPI) --> Gemini
+Button phone --USSD/SMS--> Mobile network --> Africa's Talking --> USSD-AI (FastAPI) --> Gemini (Groq backup)
                                                                       |
 Browser phone ---------------------------------------> /api/sim/ussd -+  (same logic, SMS shown on screen)
 ```
@@ -68,7 +68,7 @@ The full write-up is in [`docs/KIRO-USAGE.md`](docs/KIRO-USAGE.md). Research not
 ## Project layout
 
 ```
-app/        FastAPI app: ussd.py (state machine), gsm.py (GSM-7 tools), ai.py (Gemini), menus.py, safety.py, telco.py
+app/        FastAPI app: ussd.py (state machine), gsm.py (GSM-7 tools), ai.py (Gemini + Groq backup), menus.py, safety.py, telco.py
 static/     Landing page and the virtual feature phone
 mcp/        MCP server for Kiro
 tests/      pytest + Hypothesis
