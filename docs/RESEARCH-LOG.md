@@ -113,6 +113,21 @@ What we did:
 - The credits page (https://kiroween.devpost.com/details/credit-info) still lists 1 Dec, 12:00 PM PT as the last day to request, and only requests sent before the cutoff are still reviewed. The Updates page has no extension.
 - Conclusion: no free credits for us. Even a late request would need a 48-business-hour review and an ID check before the 4 Dec redemption deadline.
 
+## R14. A real USSD code in Nigeria: cost and requirements (checked 2026-12-02)
+
+Sources: https://help.africastalking.com/en/articles/2298228-how-do-i-get-a-ussd-code-in-nigeria, https://help.africastalking.com/en/articles/8167106-ussd-nigeria and its two rate cards ("Shared USSD Nigeria - 2025.pdf", "Dedicated USSD Nigeria - 2025.pdf"), https://help.africastalking.com/en/articles/1162965-what-are-the-different-types-of-ussd-codes
+
+- **Free option:** only the Africa's Talking sandbox and its web simulator. Nothing free works on a real SIM.
+- **Africa's Talking code format:** `*384*` is their shared code on postpaid mode and `*483*` on prepaid mode, followed by a channel number given to you. So our `*384*55#` is in their format, but channel 55 is not ours: a real one would be assigned.
+- **Shared code (cheapest real option):**
+  - Set-up: free. Live on MTN, Airtel, Glo and 9mobile in about 1 working day (the help page) or 24 to 48 hours (the other page).
+  - Monthly maintenance: NGN 53,750 + 7.5% VAT (about NGN 57,800).
+  - Compulsory deposit: NGN 100,000 for session costs and fees.
+  - Documents: a Certificate of Incorporation, a letter of request and a valid ID. **A registered company is required.**
+  - Per session: on MTN the code owner pays NGN 6.5 to 7.5 per 20 seconds, and the session is free to the user. On Airtel, Glo and 9mobile the user pays the network (Airtel NGN 4.89 and 9mobile NGN 4.50 per 20 seconds, Glo NGN 10 per 120 seconds), and the owner pays Africa's Talking NGN 0.9 to 2.0.
+- **Dedicated code (own short code):** NGN 11,500 to the NCC, about NGN 200,000 + VAT to Africa's Talking for acquisition and integration, NGN 500,000 + VAT for the MTN connection, NGN 70,000 + VAT a month, minimum session purchases, plus the NCC's own licence and renewal fees.
+- **What it means for us:** not needed for Kiroween, because judges use the website. A real code costs about NGN 158,000 to start (one month plus the deposit) and needs a registered company. It belongs in a pilot after the hackathon. SMS costs per message were not checked.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/
