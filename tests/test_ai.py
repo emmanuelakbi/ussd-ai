@@ -101,3 +101,64 @@ def test_unknown_country_gets_africa_wide_advice():
     from app.prompts import system_prompt
 
     assert "across Africa" in system_prompt("short", "4", "en", False, None)
+
+
+def two_provider_client(gemini, groq, hedge=0.05, timeout=2.0) -> AIClient:
+    async def handler(request):
+        if "groq.com" in str(request.url):
+            return await groq(request)
+        return await gemini(request)
+
+    return AIClient(api_key="g", groq_key="q", hedge_after=hedge, timeout=timeout,
+                    transport=httpx.MockTransport(handler))
+
+
+def groq_reply(text: str) -> dict:
+    return {"choices": [{"message": {"content": text}}]}
+
+
+async def test_groq_takes_over_when_gemini_is_slow():
+    async def slow_gemini(request):
+        await asyncio.sleep(1)
+        return httpx.Response(200, json=gemini_reply("late"))
+
+    async def fast_groq(request):
+        body = json.loads(request.content)
+        assert body["messages"][0]["role"] == "system" and "Pidgin" in body["messages"][0]["content"]
+        return httpx.Response(200, json=groq_reply("From Groq."))
+
+    ans = await two_provider_client(slow_gemini, fast_groq).answer("short", "2", "pcm", True, ("q",))
+    assert (ans.text, ans.source) == ("From Groq.", "groq")
+
+
+async def test_fast_gemini_does_not_call_groq():
+    calls = []
+
+    async def gemini(request):
+        return httpx.Response(200, json=gemini_reply("From Gemini."))
+
+    async def groq(request):
+        calls.append(1)
+        return httpx.Response(200, json=groq_reply("x"))
+
+    ans = await two_provider_client(gemini, groq, hedge=0.5).answer("short", "1", "en", False, ("q",))
+    assert ans.source == "gemini" and calls == []
+
+
+async def test_groq_used_when_gemini_errors():
+    async def broken(request):
+        return httpx.Response(503, json={"error": "busy"})
+
+    async def groq(request):
+        return httpx.Response(200, json=groq_reply("Backup answer."))
+
+    ans = await two_provider_client(broken, groq, hedge=5).answer("short", "1", "en", False, ("q",))
+    assert ans.source == "groq"
+
+
+async def test_both_down_raises_unavailable():
+    async def broken(request):
+        return httpx.Response(503, json={"error": "busy"})
+
+    with pytest.raises(AIUnavailable):
+        await two_provider_client(broken, broken).answer("short", "1", "en", False, ("q",))

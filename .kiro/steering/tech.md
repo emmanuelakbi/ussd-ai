@@ -3,7 +3,7 @@
 - **Language:** Python 3.12+ (developed on 3.14). Use type hints everywhere.
 - **Web framework:** FastAPI, served by Uvicorn locally and as a Vercel Python function in production.
 - **HTTP client:** `httpx` (async). Call the Gemini REST API and the Africa's Talking REST API directly. Do not add their SDKs; they make the Vercel bundle heavier.
-- **AI:** Google Gemini REST API, model from `GEMINI_MODEL` (default `gemini-3.5-flash-lite`, free tier). See `docs/RESEARCH-LOG.md` R3.
+- **AI:** Google Gemini REST API, model from `GEMINI_MODEL` (default `gemini-3.5-flash-lite`, free tier). Groq (`openai/gpt-oss-20b`, free tier, OpenAI-style REST) is the backup: it is asked as well when Gemini has not answered after `AI_HEDGE_SECONDS` (2.5), and the first good answer wins. See `docs/RESEARCH-LOG.md` R3 and R18.
 - **Telecom:** Africa's Talking USSD and SMS. Use the sandbox when `AT_USERNAME=sandbox`.
 - **Tests:** `pytest` and `hypothesis` (property-based tests for every reply limit). Run `uv run pytest -q`.
 - **Package manager:** `uv`. Keep `requirements.txt` in step with `pyproject.toml`, because Vercel installs from `requirements.txt`.
@@ -14,6 +14,7 @@
 |---|---|
 | `GEMINI_API_KEY` | Google AI Studio key. Without it the app runs in demo mode with canned answers clearly marked "demo". |
 | `GEMINI_MODEL` | Optional model override. |
+| `GROQ_API_KEY`, `GROQ_MODEL` | Groq backup key and optional model override. Without the key, Gemini runs alone. |
 | `AT_USERNAME`, `AT_API_KEY` | Africa's Talking credentials for sending SMS. Without them, SMS is shown on screen and not sent. |
 | `AT_SENDER_ID` | Optional sender ID or short code. |
 

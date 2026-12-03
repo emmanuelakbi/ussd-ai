@@ -147,6 +147,15 @@ Sources: https://help.africastalking.com/en/articles/2298228-how-do-i-get-a-ussd
 - **Creating a USSD channel is still blocked.** The dashboard keeps showing "Your account is not fully active yet; Interact with our APIs to activate it", and the Create Channel form sends no request at all (the form is valid). The help page (https://help.africastalking.com/en/articles/11401519-how-do-i-verify-my-account) says an app you own must interact with the API, for example a top-up, airtime or an SMS with a Sender ID. A sandbox SMS did not activate it within a few minutes, so it probably needs a live-app interaction (costs money) or more time.
 - The sandbox key (`AT_USERNAME=sandbox`, `AT_API_KEY`) is in `.env` (git-ignored) and in Vercel Production as a secret, so SMS answers to real-format numbers go to the sandbox, never to real phones.
 
+## R18. Gemini slowdown and the Groq backup (checked 2026-12-03)
+
+- On 3 Dec, `gemini-3.5-flash-lite` answers took 5 to 35 seconds (they took 0.6 to 1.8 seconds on 2 Dec). There were no thinking tokens; the free tier was simply slow. `gemini-3.8-flash`, `gemini-4-hydrogen` and `gemini-3.1-flash-lite` returned 503 "high demand". `thinkingBudget: 0` is rejected as an invalid argument on this model.
+- Result on the site: "Full answer by SMS" failed with the 6.5-second limit.
+- Groq free tier (https://console.groq.com): this key can use `openai/gpt-oss-20b`, `openai/gpt-oss-120b` (rate limited for this org) and `qwen/qwen3.8-27b`; the Llama models are not available. Published free limits for these models: 30 requests a minute, 1,000 a day, 200,000 tokens a day (https://blog.laozhang.ai/en/posts/groq-api-free-tier, Nov 2026; not checked on Groq's own page). `gpt-oss-20b` answered in 0.8 to 0.9 seconds.
+- Change: Gemini goes first; if it has not answered after 2.5 seconds (or fails), Groq is asked too and the first good answer wins (`app/ai.py`). Measured: every answer within 3.3 seconds.
+- Groq's Yoruba looked weaker than Gemini's in one health answer. Native-speaker review (docs/TRANSLATIONS.md) matters more now.
+- The key is named "USSD-AI Kiroween", expires 3 Mar 2027 (after judging ends 29 Jan 2027), and is stored only in `.env` and as a Vercel secret.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/

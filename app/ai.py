@@ -17,6 +17,8 @@ log = logging.getLogger("ussd_ai.ai")
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
 
 
 class AIUnavailable(Exception):
@@ -35,6 +37,11 @@ class AIClient:
     api_key: str | None = None
     model: str = DEFAULT_MODEL
     timeout: float = 6.5
+    groq_key: str | None = None
+    groq_model: str = DEFAULT_GROQ_MODEL
+    # Gemini goes first. If it has not answered after this many seconds, Groq is asked too
+    # and the first good answer wins. This keeps Groq's small free allowance for slow moments.
+    hedge_after: float = 2.5
     transport: httpx.AsyncBaseTransport | None = None  # tests inject a fake
     cache_size: int = 512
     cache_ttl: float = 3600.0
@@ -46,11 +53,18 @@ class AIClient:
             api_key=os.getenv("GEMINI_API_KEY") or None,
             model=os.getenv("GEMINI_MODEL") or DEFAULT_MODEL,
             timeout=float(os.getenv("AI_TIMEOUT_SECONDS", "6.5")),
+            groq_key=os.getenv("GROQ_API_KEY") or None,
+            groq_model=os.getenv("GROQ_MODEL") or DEFAULT_GROQ_MODEL,
+            hedge_after=float(os.getenv("AI_HEDGE_SECONDS", "2.5")),
         )
 
     @property
     def mode(self) -> str:
-        return "gemini" if self.api_key else "demo"
+        if self.api_key and self.groq_key:
+            return "gemini+groq"
+        if self.api_key:
+            return "gemini"
+        return "groq" if self.groq_key else "demo"
 
     async def answer(
         self,
@@ -67,20 +81,46 @@ class AIClient:
         hit = self._cache_get(key)
         if hit is not None:
             return Answer(hit, "cache", _ms(start))
-        if not self.api_key:
+        if not self.api_key and not self.groq_key:
             return Answer(_demo_answer(kind, questions[-1]), "demo", _ms(start))
+        system, user = system_prompt(kind, topic, lang, lang_chosen, country), user_prompt(questions)
         try:
-            text = await asyncio.wait_for(
-                self._call_gemini(system_prompt(kind, topic, lang, lang_chosen, country), user_prompt(questions), kind),
-                timeout=self.timeout,
-            )
+            text, source = await asyncio.wait_for(self._generate(system, user, kind), timeout=self.timeout)
         except (asyncio.TimeoutError, httpx.HTTPError, KeyError, IndexError, ValueError) as exc:
             log.warning("AI unavailable: %s", type(exc).__name__)
             raise AIUnavailable(str(exc) or type(exc).__name__) from exc
-        if not text.strip():
-            raise AIUnavailable("empty answer")
         self._cache_put(key, text)
-        return Answer(text, "gemini", _ms(start))
+        return Answer(text, source, _ms(start))
+
+    async def _generate(self, system: str, user: str, kind: Kind) -> tuple[str, str]:
+        """Ask Gemini; if it is slow or fails, ask Groq as well. First non-empty answer wins."""
+        providers = []
+        if self.api_key:
+            providers.append(("gemini", lambda: self._call_gemini(system, user, kind)))
+        if self.groq_key:
+            providers.append(("groq", lambda: self._call_groq(system, user, kind)))
+        tasks: dict[asyncio.Task, str] = {}
+        errors: list[BaseException] = []
+        try:
+            name, make = providers[0]
+            tasks[asyncio.create_task(make())] = name
+            backups = providers[1:]
+            while tasks:
+                wait_for = self.hedge_after if backups else None
+                done, _ = await asyncio.wait(tasks, timeout=wait_for, return_when=asyncio.FIRST_COMPLETED)
+                for task in done:
+                    source = tasks.pop(task)
+                    exc = task.exception()
+                    if exc is None and task.result().strip():
+                        return task.result(), source
+                    errors.append(exc or ValueError(f"empty answer from {source}"))
+                if backups and (not done or not tasks):
+                    name, make = backups.pop(0)
+                    tasks[asyncio.create_task(make())] = name
+            raise errors[-1] if errors else ValueError("no answer")
+        finally:
+            for task in tasks:
+                task.cancel()
 
     async def _call_gemini(self, system: str, user: str, kind: Kind) -> str:
         body = {
@@ -98,6 +138,23 @@ class AIClient:
             data = resp.json()
         parts = data["candidates"][0]["content"]["parts"]
         return " ".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+
+    async def _call_groq(self, system: str, user: str, kind: Kind) -> str:
+        body = {
+            "model": self.groq_model,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "temperature": 0.4,
+            "max_tokens": 600,
+        }
+        if self.groq_model.startswith("openai/gpt-oss"):
+            body["reasoning_effort"] = "low"
+        async with httpx.AsyncClient(transport=self.transport, timeout=self.timeout) as client:
+            resp = await client.post(
+                GROQ_URL, headers={"Authorization": f"Bearer {self.groq_key}"}, json=body
+            )
+            resp.raise_for_status()
+            data = resp.json()
+        return (data["choices"][0]["message"].get("content") or "").strip()
 
     def _cache_get(self, key):
         item = self._cache.get(key)

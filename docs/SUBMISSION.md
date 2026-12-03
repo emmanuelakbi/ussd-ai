@@ -17,7 +17,7 @@ Resurrection
 - Video: (add after upload)
 
 ## Built with
-python, fastapi, gemini, africas-talking, ussd, sms, httpx, hypothesis, pytest, mcp, vercel, kiro, javascript, html, css
+python, fastapi, gemini, groq, africas-talking, ussd, sms, httpx, hypothesis, pytest, mcp, vercel, kiro, javascript, html, css
 
 ## About the project (story)
 
@@ -42,7 +42,7 @@ The website has a working button phone, so judges can try the whole flow without
 - **Kiro, spec-first.** Requirements in EARS form, a design with the full USSD state machine, then the task list. Steering files hold the hard feature-phone limits so every change respects them. Hooks run the tests, a screen audit and a design check on save. My own MCP server lets Kiro dial the app like a button phone, locally or on the live site. Details are in `docs/KIRO-USAGE.md`.
 - **Python and FastAPI** with three doors into the same logic: `/ussd` and `/sms` in Africa's Talking's format, and `/api/sim/*` for the browser phone.
 - **Stateless sessions.** Africa's Talking sends every key pressed in the session, so a pure function replays it and renders only the current screen. No database, and it runs as a serverless function on Vercel.
-- **Gemini 3.5 Flash-Lite** (free tier) over plain REST with a 6.5-second time limit, a small cache, and prompts written for each topic and language.
+- **Gemini 3.5 Flash-Lite** (free tier) over plain REST, with **Groq** as a backup: if Gemini has not answered within 2.5 seconds, Groq is asked as well and the first good answer wins. A hard 6.5-second limit, a small cache, and prompts written for each topic and language.
 - **GSM-7 tools** that strip Markdown, fold accented letters, fit text to a screen at a sentence end, and split SMS the way the network does.
 
 ### Challenges I ran into
