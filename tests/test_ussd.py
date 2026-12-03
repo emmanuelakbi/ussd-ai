@@ -137,7 +137,7 @@ def test_any_chain_gives_a_valid_screen(tokens, ai_text):
     assert reply.text.startswith(("CON ", "END "))
     assert gsm.gsm_length(reply.body) <= gsm.USSD_MAX
     assert gsm.is_gsm7(reply.body)
-    assert "*" not in reply.body.replace("*384*55#", "")
+    assert "*" not in reply.body.replace("*384*24#", "")
 
 
 @given(st.lists(TOKENS, max_size=12))

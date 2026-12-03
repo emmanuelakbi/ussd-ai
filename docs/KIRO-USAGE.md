@@ -27,7 +27,7 @@ Compared with prompting freely, the spec kept the AI from drifting: every later 
 
 ## MCP: our own server
 `mcp/ussd_sim_server.py` is an MCP server (Python `mcp` 2.x) that lets Kiro use the app the way a person with a button phone would. Its config is `.kiro/settings/mcp.json`.
-- `dial(inputs)`: dials `*384*55#`, presses each input in turn and returns every screen with its length, response time, any SMS sent and any rule it breaks.
+- `dial(inputs)`: dials `*384*24#`, presses each input in turn and returns every screen with its length, response time, any SMS sent and any rule it breaks.
 - `send_sms(text)`: texts the SMS door.
 - `audit_screens()`: the static audit of every fixed screen.
 - `audit_flows()`: dials four standard journeys in all five languages and reports broken screens and the slowest one.

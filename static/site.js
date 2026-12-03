@@ -115,8 +115,8 @@
       return setGuide({
         step: "Step 1 of 4",
         title: "Press the green key to dial.",
-        text: "This sends <span translate=\"no\">*384*55#</span> to the network, the same as dialling on a real phone.",
-        actions: [optButton("", "Dial *384*55#", () => phone.dial(), true)],
+        text: "This sends <span translate=\"no\">*384*24#</span> to the network, the same as dialling on a real phone.",
+        actions: [optButton("", "Dial *384*24#", () => phone.dial(), true)],
       });
     }
 
@@ -219,7 +219,7 @@
   function onExchange({ text, data, sessionId, phoneNumber }) {
     $("req").textContent =
       "POST /ussd  (form data)\n" +
-      `sessionId   = ${sessionId}\nserviceCode = *384*55#\nphoneNumber = ${phoneNumber}\nnetworkCode = 62130\ntext        = ${text === "" ? '""  (first request)' : text}`;
+      `sessionId   = ${sessionId}\nserviceCode = *384*24#\nphoneNumber = ${phoneNumber}\nnetworkCode = 62130\ntext        = ${text === "" ? '""  (first request)' : text}`;
     $("res").textContent = data.reply || data.body;
     const meter = $("meter");
     meter.style.width = Math.min(100, ((data.chars || 0) / 182) * 100) + "%";

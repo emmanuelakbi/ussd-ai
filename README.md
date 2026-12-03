@@ -1,6 +1,6 @@
 # USSD-AI
 
-**AI for every phone. Just dial `*384*55#`.**
+**AI for every phone. Just dial `*384*24#`.**
 
 USSD-AI lets anyone with a basic button phone ask an AI for help, with no data, no smartphone and no app. Dial the code, pick a topic, type a question, and get a short answer on the USSD screen. Press 1 to get the full answer by SMS.
 
@@ -33,7 +33,7 @@ Needs Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 cp .env.example .env           # add GEMINI_API_KEY (free at https://aistudio.google.com/apikey)
 uv sync
 uv run uvicorn app.main:app --env-file .env --port 8055
-# open http://127.0.0.1:8055 and dial *384*55# on the virtual phone
+# open http://127.0.0.1:8055 and dial *384*24# on the virtual phone
 ```
 
 Without `GEMINI_API_KEY` the app runs in demo mode with clearly marked placeholder answers.

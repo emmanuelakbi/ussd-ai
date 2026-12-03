@@ -12,3 +12,6 @@ __pycache__/
 .agents/
 .vercel
 .env*
+
+# Private: the video script stays local
+docs/DEMO-SCRIPT.md

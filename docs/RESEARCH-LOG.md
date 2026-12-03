@@ -135,6 +135,12 @@ Sources: https://help.africastalking.com/en/articles/2298228-how-do-i-get-a-ussd
 - The five starting languages stay: English plus four West African languages. More African languages (for example Swahili) are a next step.
 - Kept on purpose: the Devpost "Country of Residence" stays Nigeria because it is a legal eligibility fact. The research entries above stay as written because they record Nigerian prices and rules that were checked.
 
+## R16. Service code changed to *384*24# (2026-12-03)
+
+- Owner's choice. On a phone keypad 2 is A and 4 is I, so the code reads "*384*AI#", which is easier to remember than *384*55#.
+- `*384*` is Africa's Talking's shared code; the channel (24) is what we request. On the live network a channel depends on availability (see R14).
+- The video script (`docs/DEMO-SCRIPT.md`) is kept out of the public repo at the owner's request (git-ignored).
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/

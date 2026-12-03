@@ -4,7 +4,7 @@
  * Keys type letters like a real button phone: press 2 once for A, twice for B. # switches abc/123.
  */
 (function () {
-  const CODE = "*384*55#";
+  const CODE = "*384*24#";
   const KEYS = [
     ["1", ".,?"], ["2", "abc"], ["3", "def"],
     ["4", "ghi"], ["5", "jkl"], ["6", "mno"],

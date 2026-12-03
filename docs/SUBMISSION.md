@@ -6,7 +6,7 @@ Copy for each field of the Kiroween 2026 submission form.
 USSD-AI
 
 ## Elevator pitch (200 characters max)
-Ask AI from any button phone. Dial *384*55#, pick a topic, type a question, and read the answer on screen, with the full answer by SMS. No data. English, Pidgin, Yoruba, Hausa and Igbo.
+Ask AI from any button phone. Dial *384*24#, pick a topic, type a question, and read the answer on screen, with the full answer by SMS. No data. English, Pidgin, Yoruba, Hausa and Igbo.
 
 ## Category
 Resurrection
@@ -27,7 +27,7 @@ Across Africa, almost everyone knows how to dial a USSD code. It is how people b
 USSD and SMS are GSM technology from the 1990s that most of the world has written off. Kiroween's Resurrection category asked us to bring dead technology back with today's tools, so I put an AI behind the one channel every African phone already speaks.
 
 ### What it does
-- **Dial `*384*55#`** and a menu appears: Study help, Farming, Health, Business & money, and Language.
+- **Dial `*384*24#`** and a menu appears: Study help, Farming, Health, Business & money, and Language.
 - **Type a question** with the keypad. A short answer fits the USSD screen in one or two seconds.
 - **Press 1** and the full answer arrives by SMS, up to 3 parts. Press 2 to ask a follow-up, with the earlier questions kept as context.
 - **Five languages to start:** English plus four West African languages, Pidgin, Yoruba, Hausa and Igbo, spoken by many millions of people across the region. Menus switch straight away and the AI answers in the chosen language. Yoruba, Hausa and Igbo are written without tone marks, because one accented letter turns a 160-character SMS into a 70-character one.

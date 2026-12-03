@@ -17,7 +17,7 @@ def client():
 
 
 def test_ussd_webhook_first_screen(client):
-    r = client.post("/ussd", data={"sessionId": "s1", "serviceCode": "*384*55#", "phoneNumber": "+2348030000000", "text": ""})
+    r = client.post("/ussd", data={"sessionId": "s1", "serviceCode": "*384*24#", "phoneNumber": "+2348030000000", "text": ""})
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
     assert r.text == f"CON {MENUS['en'].main}"
 
@@ -54,7 +54,7 @@ def test_sim_sms(client):
 
 def test_sim_sms_help(client):
     data = client.post("/api/sim/sms", json={"text": "help"}).json()
-    assert "*384*55#" in data["message"]
+    assert "*384*24#" in data["message"]
 
 
 def test_rate_limit_counts_only_ai_screens(client):

@@ -1,6 +1,6 @@
 # Product: USSD-AI
 
-USSD-AI lets anyone with a basic button phone ask an AI for help with no data, no smartphone and no app. They dial a short code such as `*384*55#`, pick a topic, type a question and get a short answer on the USSD screen. They can then get the full answer by SMS.
+USSD-AI lets anyone with a basic button phone ask an AI for help with no data, no smartphone and no app. They dial a short code such as `*384*24#`, pick a topic, type a question and get a short answer on the USSD screen. They can then get the full answer by SMS.
 
 Kiroween 2026 category: **Resurrection**. USSD and SMS are 1990s GSM technology that most of the world has written off. Across Africa, people still use them every day because they work on any phone, on 2G, with no data bundle.
 

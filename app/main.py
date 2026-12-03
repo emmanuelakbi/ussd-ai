@@ -25,7 +25,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message
 log = logging.getLogger("ussd_ai")
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
-SERVICE_CODE = "*384*55#"
+SERVICE_CODE = "*384*24#"
 
 app = FastAPI(title="USSD-AI", version="0.1.0", docs_url="/api/docs", redoc_url=None)
 app.state.ai = AIClient.from_env()

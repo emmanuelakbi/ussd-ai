@@ -41,7 +41,7 @@ def _check(body: str) -> list[str]:
         issues.append(f"too long: {gsm.gsm_length(body)}/{gsm.USSD_MAX}")
     if not gsm.is_gsm7(body):
         issues.append("non-GSM characters")
-    if "*" in body.replace("*384*55#", "") or "#" in body.replace("*384*55#", ""):
+    if "*" in body.replace("*384*24#", "") or "#" in body.replace("*384*24#", ""):
         issues.append("Markdown symbols")
     return issues
 
@@ -57,7 +57,7 @@ async def _dial(inputs: list[str], base_url: str) -> list[dict]:
             data = r.json()
             screens.append(
                 {
-                    "pressed": inputs[i - 1] if i else "(dial *384*55#)",
+                    "pressed": inputs[i - 1] if i else "(dial *384*24#)",
                     "reply": data["reply"],
                     "chars": data["chars"],
                     "ms": data["ms"],
@@ -74,7 +74,7 @@ async def _dial(inputs: list[str], base_url: str) -> list[dict]:
 
 @mcp.tool()
 async def dial(inputs: list[str], base_url: str = BASE_URL) -> list[dict]:
-    """Dial *384*55# and press each input in turn, like a person on a button phone.
+    """Dial *384*24# and press each input in turn, like a person on a button phone.
 
     Example: ["5", "2", "2", "Why my maize leaves dey yellow", "1"] picks Pidgin, Farming,
     asks a question, then asks for the full answer by SMS. Returns each screen with its
