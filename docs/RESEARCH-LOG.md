@@ -163,6 +163,11 @@ Source: https://github.com/leonxlnx/taste-skill (tasteskill 2.5.1, MIT). Run loc
 - Browser check: 81 FAIL on the first run. Fixed the ones that change quality: body text contrast (now 7:1+), focus rings that were too faint, captions under pictures, the photo credit moved to the footer, one size per heading level, a hero entrance on load, button step and press, photo zoom inside its frame, a duplicate Dial button. Now 62 FAIL.
 - The rest are rules of Taste's own page system: one section per full screen at 1440x900, a picture in every section, full-bleed bands, its starter's nav and footer. Meeting them means rebuilding the site on Taste's starter. Not done on deadline day; a candidate for after the hackathon.
 
+## R20. Submitted (2026-12-04, about 11:30 WAT)
+
+- Devpost shows USSD-AI as SUBMITTED for Kiroween 2026, category Resurrection. Video: https://youtu.be/hiryRs_o79A (public, 2:57).
+- Rules: after the deadline (4 Dec, 2:00 pm PT / 11:00 pm WAT) do not change the repo, video, app or linked materials until winners are announced (about 3 Feb 2027). Judging runs 16 Dec 2026 to 29 Jan 2027. Keep the live site, the Gemini and Groq keys (Groq expires 3 Mar 2027) and Vercel running until then. Work after the deadline goes in a fork or another branch.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/
