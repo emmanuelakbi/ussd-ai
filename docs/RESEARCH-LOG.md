@@ -156,6 +156,13 @@ Sources: https://help.africastalking.com/en/articles/2298228-how-do-i-get-a-ussd
 - Groq's Yoruba looked weaker than Gemini's in one health answer. Native-speaker review (docs/TRANSLATIONS.md) matters more now.
 - The key is named "USSD-AI Kiroween", expires 3 Mar 2027 (after judging ends 29 Jan 2027), and is stored only in `.env` and as a Vercel secret.
 
+## R19. Taste skill check (2026-12-04)
+
+Source: https://github.com/leonxlnx/taste-skill (tasteskill 2.5.1, MIT). Run locally from a clone: `copy-lint.mjs` and `consistency.mjs` (headless Chrome at 1440 and 390).
+- Copy: 0 FAIL, 0 WARN.
+- Browser check: 81 FAIL on the first run. Fixed the ones that change quality: body text contrast (now 7:1+), focus rings that were too faint, captions under pictures, the photo credit moved to the footer, one size per heading level, a hero entrance on load, button step and press, photo zoom inside its frame, a duplicate Dial button. Now 62 FAIL.
+- The rest are rules of Taste's own page system: one section per full screen at 1440x900, a picture in every section, full-bleed bands, its starter's nav and footer. Meeting them means rebuilding the site on Taste's starter. Not done on deadline day; a candidate for after the hackathon.
+
 ## R6. Kiro hook file format (checked 2026-12-01)
 
 Source: https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/types/

@@ -115,8 +115,8 @@
       return setGuide({
         step: "Step 1 of 4",
         title: "Press the green key to dial.",
-        text: "This sends <span translate=\"no\">*384*24#</span> to the network, the same as dialling on a real phone.",
-        actions: [optButton("", "Dial *384*24#", () => phone.dial(), true)],
+        text: "Press the green key on the phone, or the Dial button. It sends <span translate=\"no\">*384*24#</span> to the network, the same as dialling on a real phone.",
+        actions: [],
       });
     }
 
@@ -264,13 +264,11 @@
 
   // Topics: the photo follows the topic you point at; "Ask" runs it on the phone.
   const photo = $("topic-photo");
-  const caption = $("topic-caption");
   document.querySelectorAll(".topic-list li").forEach((li) => {
     const show = () => {
       if (photo.getAttribute("src") === li.dataset.photo) return;
       photo.src = li.dataset.photo;
       photo.alt = li.dataset.alt;
-      caption.textContent = li.dataset.caption;
     };
     li.addEventListener("mouseenter", show);
     li.addEventListener("focusin", show);
